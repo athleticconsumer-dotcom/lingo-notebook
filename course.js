@@ -43,6 +43,9 @@ function freemode() {
     <div class="lvl-grid">${LS().map(l => `<a class="lvl ${s.done[l.n] ? "done" : ""}" href="#/course/${l.n}">
       <span class="lvl-n">${l.n}</span><span class="lvl-ic">${l.icon}</span><b class="ar-t" dir="rtl">${l.ar}</b><small>${esc(l.de)}</small>${s.done[l.n] ? `<span class="tick">✓</span>` : ""}</a>`).join("")}
       <div class="lvl soon"><span class="lvl-n">${LS().length + 1}</span><b>Nächste Lektion</b><small>kommt mit dem nächsten Dars dazu</small></div></div>
+    <h2 style="margin-top:28px">📖 Quran-Wörter</h2>
+    <div class="lvl-grid">${QS().map(q => `<a class="lvl q" href="#/course/q/${q.key}"><span class="lvl-ic">${q.key === "nisa" ? "🌸" : "📖"}</span>
+      <b>${esc(q.key === "nisa" ? "An-Nisa: Top 10" : q.de.replace(/^.*?Liste \d+:\s*/, ""))}</b><small>${esc(q.key === "nisa" ? "Sura 4" : `${q.sec}% des Quran · Liste ${q.n}`)} · ${q.words.length} Wörter</small></a>`).join("")}</div>
   </div>`;
 }
 
@@ -54,11 +57,11 @@ function lesson(n, tab) {
 
   }
   const s = st();
-  const backTo = s.activeJ && s.activeJ.n === n && jById(s.activeJ.id) ? `#/course/j/${s.activeJ.id}/${n}` : "#/course/free";
+  const backTo = s.activeJ && s.activeJ.n === String(n) && jById(s.activeJ.id) ? `#/course/j/${s.activeJ.id}/${n}` : "#/course/free";
   C.setBar(`<a class="btn ghost small" href="${backTo}">← ${backTo.includes("/j/") ? "Mission" : "Lektionen"}</a>`);
   C.app.innerHTML = `<div class="lvl-page course">
     <div class="lvl-title"><span class="lvl-n big">${n}</span><div><h1 dir="rtl" class="ar-t">${les.ar}</h1><div class="muted">${les.icon} ${esc(les.de)}</div></div></div>
-    ${s.activeJ && s.activeJ.n === n && jById(s.activeJ.id) ? `<a class="mission-back" href="#/course/j/${s.activeJ.id}/${n}">🗺️ Zurück zur Mission von Level ${n}</a>` : ""}
+    ${s.activeJ && s.activeJ.n === String(n) && jById(s.activeJ.id) ? `<a class="mission-back" href="#/course/j/${s.activeJ.id}/${n}">🗺️ Zurück zur Mission</a>` : ""}
     <p class="muted" style="margin-top:-4px">${esc(les.intro || "")}</p>
     <div class="c-tabs">${TABS.map(([k, label]) => `<a class="${k === tab ? "on" : ""}" href="#/course/${n}/${k}">${label}</a>`).join("")}</div>
     <div id="cBody"></div>
@@ -130,6 +133,23 @@ function tKitab(les) {
 
 // ================= Journey: a map where lessons unlock one after another =================
 const s0 = () => st();
+// The road: Dars 1, Quran list 1, Dars 2, Quran list 2 … The An-Nisa stop comes right after the 5th Quran list.
+const QS = () => window.QURAN_STOPS || [];
+function STOPS() {
+  const D = LS(), Q = QS().filter(q => q.key !== "nisa"), nisa = QS().find(q => q.key === "nisa"), out = [];
+  const dars = l => ({ key: String(l.n), kind: "dars", les: l, title: l.de.replace(/^Dars \d+:\s*/, ""), ar: l.ar, icon: l.icon, tag: `Dars ${l.n}` });
+  const quran = q => ({ key: q.key, kind: "quran", q, title: q.key === "nisa" ? "An-Nisa: Top 10" : q.de.replace(/^.*?Liste \d+:\s*/, ""), ar: q.ar || "", icon: q.key === "nisa" ? "🌸" : "📖",
+    tag: q.key === "nisa" ? "Sura 4" : `${q.sec}% · Liste ${q.n}` });
+  for (let i = 0; i < Math.max(D.length, Q.length); i++) {
+    if (D[i]) out.push(dars(D[i]));
+    if (Q[i]) out.push(quran(Q[i]));
+    if (i === 4 && nisa) out.push(quran(nisa));
+  }
+  if (nisa && Q.length < 5) out.push(quran(nisa));
+  return out;
+}
+const stopBy = k => STOPS().find(x => x.key === String(k));
+const stopEntries = x => gameEntries(x.kind === "dars" ? x.les : { words: x.q.words });
 const J = () => (C.S().journeys ||= []);
 const jById = id => J().find(j => j.id === id);
 const cloud = () => window.LN && LN.cloud;
@@ -142,16 +162,17 @@ function players(j) {
   const info = j.memberInfo || {};
   return (j.members || []).map((uid, i) => ({ key: uid, name: ((info[uid] || {}).name || "?").split(" ")[0], photo: (info[uid] || {}).photo, av: AV[i % AV.length], me: uid === C.myUid() }));
 }
-const starsOf = (j, n, key) => ((j.progress || {})[n] || {})[key] || 0;
-const passed = (j, n) => { const ps = players(j); return ps.length > 0 && ps.every(p => starsOf(j, n, p.key) >= 1); };
-const unlocked = (j, n) => n === 1 || passed(j, n - 1);
-const currentLevel = j => { const L = LS(); for (const l of L) if (!passed(j, l.n)) return l.n; return L.length + 1; };
-const totalStars = j => players(j).reduce((a, p) => a + LS().reduce((b, l) => b + starsOf(j, l.n, p.key), 0), 0);
+const starsOf = (j, k, key) => ((j.progress || {})[k] || {})[key] || 0;
+const passed = (j, k) => { const ps = players(j); return ps.length > 0 && ps.every(p => starsOf(j, k, p.key) >= 1); };
+const posOf = k => STOPS().findIndex(x => x.key === String(k)) + 1;
+const unlocked = (j, k) => { const L = STOPS(), i = posOf(k) - 1; return i === 0 || (i > 0 && passed(j, L[i - 1].key)); };
+const currentLevel = j => { const L = STOPS(); for (let i = 0; i < L.length; i++) if (!passed(j, L[i].key)) return i + 1; return L.length + 1; };
+const totalStars = j => players(j).reduce((a, p) => a + STOPS().reduce((b, x) => b + starsOf(j, x.key, p.key), 0), 0);
 function setStars(j, n, key, stars) {
-  j.progress ||= {}; j.progress[n] ||= {};
+  n = String(n); j.progress ||= {}; j.progress[n] ||= {};
   if (stars <= (j.progress[n][key] || 0)) return;
   j.progress[n][key] = stars; C.save();
-  if (j.mode === "online" && cloud()) cloud().edit(j.id, ["progress", String(n), key], stars);
+  if (j.mode === "online" && cloud()) cloud().edit(j.id, ["progress", n, key], stars);
 }
 const avatar = p => p.photo ? `<img class="jav" src="${esc(p.photo)}" alt="" title="${esc(p.name)}" referrerpolicy="no-referrer">` : `<span class="jav" title="${esc(p.name)}">${p.av}</span>`;
 const starRow = k => `<span class="stars">${[1, 2, 3].map(i => `<i class="${i <= k ? "on" : ""}">★</i>`).join("")}</span>`;
@@ -161,13 +182,13 @@ function home() {
   C.setBar(`<a class="btn ghost small" href="#/">← Notizbücher</a>`);
   const js = J();
   C.app.innerHTML = `<div class="course-home">
-    <div class="j-hero"><div class="j-title">📗 Arabisch-Anfängerkurs</div><p>Fusha nach der Tafel, Dars für Dars. Starte eine Reise und schalte Level für Level frei, allein oder zu zweit.</p>
+    <div class="j-hero"><div class="j-title">📗 Arabisch-Anfängerkurs</div><p>Fusha nach der Tafel, Dars für Dars, und nach jedem Dars eine Quran-Station mit den häufigsten Wörtern. Starte eine Reise und schalte Level für Level frei, allein oder zu zweit.</p>
       <div class="j-actions"><a class="btn j-big" href="#/course/new">🗺️ Neue Reise starten</a><a class="btn j-big ghosty" href="#/course/free">🔓 Freemode</a></div></div>
     ${js.length ? `<h2>Deine Reisen</h2><div class="pair-grid">${js.map(j => { const ps = players(j), cur = currentLevel(j); return `<a class="pair-card j-card" href="#/course/map/${j.id}">
       <div class="pc-top"><span class="pc-ic">${j.mode === "solo" ? "👤" : j.mode === "local2" ? "📱" : "🌐"}</span><div><b>${esc(ps.map(p => p.name).join(" & ") || "Reise")}</b>
       <small class="muted">${j.mode === "solo" ? "1 Spieler" : j.mode === "local2" ? "2 Spieler · ein Handy" : (j.members || []).length < 2 ? "2 Spieler online · wartet auf Mitspieler" : "2 Spieler online"}</small></div></div>
-      <div class="progress"><i style="width:${Math.min(cur - 1, LS().length) / LS().length * 100}%"></i></div>
-      <small class="muted">${cur > LS().length ? "Alle Level geschafft 🏆" : `Level ${cur} von ${LS().length}`} · ⭐ ${totalStars(j)}</small></a>`; }).join("")}</div>` : ""}
+      <div class="progress"><i style="width:${Math.min(cur - 1, STOPS().length) / STOPS().length * 100}%"></i></div>
+      <small class="muted">${cur > STOPS().length ? "Alle Level geschafft 🏆" : `Level ${cur} von ${STOPS().length}`} · ⭐ ${totalStars(j)}</small></a>`; }).join("")}</div>` : ""}
   </div>`;
 }
 
@@ -211,7 +232,7 @@ const DECO = ["🌴", "🐪", "🕌", "⛰️", "🌵", "🏜️", "⛺", "🌙"
 function viewMap(id) {
   const j = jById(id); if (!j) return home();
   st().activeJ = null; C.save();
-  const L = LS(), ps = players(j), cur = currentLevel(j);
+  const L = STOPS(), ps = players(j), cur = currentLevel(j);
   C.setBar(`<a class="btn ghost small" href="#/course">← Kurs</a>${j.mode === "online" && j.owner === C.myUid() ? `<button class="btn small" id="jInv">🌐 Einladen</button>` : ""}
     <div class="menu" id="jmenu"><button class="btn small ghost" id="jmenuBtn">⋯</button><div class="menu-list"><button data-a="del" style="color:var(--red)">🗑 Reise ${j.mode === "online" && j.owner !== C.myUid() ? "verlassen" : "löschen"}</button></div></div>`);
   const STEP = 150, TOP = 160, H = TOP + (L.length + 1) * STEP + 60;
@@ -231,17 +252,17 @@ function viewMap(id) {
       ${deco}
       <div class="j-start" style="top:${TOP - 135}px">🏁 Start</div>
       ${L.map((l, i) => {
-        const [x, y] = pts[i], open = unlocked(j, l.n), done = passed(j, l.n), here = l.n === cur;
-        return `<button class="j-node ${done ? "done" : open ? "open" : "locked"} ${here ? "here" : ""}" style="left:${x}%;top:${y}px" data-n="${l.n}">
-          <span class="jn-num">${open ? l.n : "🔒"}</span>
-          <span class="jn-label"><b>${esc(l.de.replace(/^Dars \d+:\s*/, ""))}</b>${ps.map(p => `<span class="jn-st">${ps.length > 1 ? `${p.av}` : ""}${starRow(starsOf(j, l.n, p.key))}</span>`).join("")}</span>
+        const [x, y] = pts[i], open = unlocked(j, l.key), done = passed(j, l.key), here = i + 1 === cur;
+        return `<button class="j-node ${l.kind === "quran" ? "qn" : ""} ${l.key === "nisa" ? "nisa" : ""} ${done ? "done" : open ? "open" : "locked"} ${here ? "here" : ""}" style="left:${x}%;top:${y}px" data-n="${l.key}">
+          <span class="jn-num">${open ? (l.kind === "quran" ? l.icon : i + 1) : "🔒"}</span>
+          <span class="jn-label"><small class="jn-tag">${esc(l.tag)}</small><b>${esc(l.title)}</b>${ps.map(p => `<span class="jn-st">${ps.length > 1 ? `${p.av}` : ""}${starRow(starsOf(j, l.key, p.key))}</span>`).join("")}</span>
           ${here ? `<span class="jn-av">${ps.map(avatar).join("")}</span>` : ""}
         </button>`; }).join("")}
       <div class="j-node soon" style="left:${pts[L.length][0]}%;top:${pts[L.length][1]}px"><span class="jn-num">🏆</span><span class="jn-label"><b>Nächster Dars</b><small>kommt bald</small></span></div>
     </div></div>`;
   C.app.querySelectorAll(".j-node[data-n]").forEach(b => b.onclick = () => {
-    const n = +b.dataset.n;
-    if (!unlocked(j, n)) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); return toast(`🔒 Schafft zuerst Level ${n - 1}${ps.length > 1 ? " (beide)" : ""}.`); }
+    const n = b.dataset.n, prev = STOPS()[posOf(n) - 2];
+    if (!unlocked(j, n)) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); return toast(`🔒 ${ps.length > 1 ? "Schafft" : "Schaffe"} zuerst ${prev ? `„${prev.title}“` : "das Level davor"}${ps.length > 1 ? " (beide)" : ""}.`); }
     location.hash = `#/course/j/${j.id}/${n}`;
   });
   const inv = () => invite(j); [C.$("#jInv"), C.$("#jInv2")].forEach(b => b && (b.onclick = inv));
@@ -258,17 +279,20 @@ function toast(msg) { const t = document.createElement("div"); t.className = "to
 
 // Mission page of one level: learn, then pass the exam.
 function mission(id, n) {
-  const j = jById(id), les = LS().find(l => l.n === n);
-  if (!j || !les) return home();
+  n = String(n);
+  const j = jById(id), x = stopBy(n);
+  if (!j || !x) return home();
   if (!unlocked(j, n)) return (location.hash = `#/course/map/${id}`);
   const s = st(); s.activeJ = { id, n }; C.save();
-  const ps = players(j), seen = ((j.seen ||= {})[n] ||= {});
+  const ps = players(j), seen = ((j.seen ||= {})[n] ||= {}), pos = posOf(n);
   C.setBar(`<a class="btn ghost small" href="#/course/map/${id}">← Karte</a>`);
+  if (x.kind === "quran") return qMission(j, x, ps, seen, pos);
+  const les = x.les;
   const steps = [["words", "📝", "Wörter lernen", `${les.words.length} Wörter mit 🔊 anhören`], ["grammar", "📘", "Grammatik lesen", `${les.grammar.length} kurze Erklärungen`],
     ["dialog", "💬", "Dialog sprechen", ps.length > 1 ? `${ps[0].name} spricht ${les.people[0][1]}, ${ps[1].name} spricht ${les.people[1][1]}. Danach Rollen tauschen.` : "Laut nachsprechen, dann deine Zeilen verdecken"],
     ["kitab", "📖", "Ins Kitab schreiben", "Die Sätze Wort für Wort abschreiben (freiwillig)"]];
   C.app.innerHTML = `<div class="lvl-page">
-    <div class="lvl-title"><span class="lvl-n big">${n}</span><div><h1 dir="rtl" class="ar-t">${les.ar}</h1><div class="muted">${les.icon} ${esc(les.de)}</div></div></div>
+    <div class="lvl-title"><span class="lvl-n big">${pos}</span><div><h1 dir="rtl" class="ar-t">${les.ar}</h1><div class="muted">${les.icon} ${esc(les.de)}</div></div></div>
     <div class="j-scores">${ps.map(p => `<span>${avatar(p)} ${esc(p.name)} ${starRow(starsOf(j, n, p.key))}</span>`).join("")}</div>
     <h2>🎯 Mission</h2>
     <div class="m-steps">${steps.map(([k, ic, t, d], i) => `<a class="m-step ${seen[k] ? "done" : ""}" href="#/course/${n}/${k}" data-k="${k}"><span class="m-n">${seen[k] ? "✓" : i + 1}</span><span class="m-ic">${ic}</span><div><b>${t}</b><small>${esc(d)}</small></div><span>›</span></a>`).join("")}</div>
@@ -276,23 +300,66 @@ function mission(id, n) {
     <p class="muted" style="text-align:center;font-size:.85rem">10 Fragen zu den Wörtern. Ab 7 richtigen ist das Level geschafft: ⭐ 7–8 · ⭐⭐ 9 · ⭐⭐⭐ alle 10${ps.length > 1 ? (j.mode === "local2" ? ". Ihr seid abwechselnd dran, beide müssen bestehen." : ". Jeder macht die Prüfung auf seinem Handy.") : ""}.</p>
   </div>`;
   C.app.querySelectorAll(".m-step").forEach(a => a.addEventListener("click", () => { seen[a.dataset.k] = true; C.save(); }));
-  C.$("#exam").onclick = () => exam(j, les);
+  C.$("#exam").onclick = () => exam(j, x);
+}
+function qMission(j, x, ps, seen, pos) {
+  const n = x.key, ws = x.q.words;
+  C.app.innerHTML = `<div class="lvl-page">
+    <div class="lvl-title"><span class="lvl-n big q">${pos}</span><div><h1>${x.icon} ${esc(x.title)}</h1><div class="muted">${esc(x.q.de)}</div></div></div>
+    <div class="j-scores">${ps.map(p => `<span>${avatar(p)} ${esc(p.name)} ${starRow(starsOf(j, n, p.key))}</span>`).join("")}</div>
+    <h2>🎯 Mission</h2>
+    <div class="m-steps">${[["words", "📖", "Wörter mit Ayat lernen", `${ws.length} Wörter, jedes mit einer Ayah zum Anhören (al-Husary)`], ["play", "🎮", "Üben", "Memory, Quiz und Schreiben mit diesen Wörtern"]]
+      .map(([k, ic, t, d], i) => `<a class="m-step ${seen[k] ? "done" : ""}" href="#/course/q/${n}/${k}" data-k="${k}"><span class="m-n">${seen[k] ? "✓" : i + 1}</span><span class="m-ic">${ic}</span><div><b>${t}</b><small>${esc(d)}</small></div><span>›</span></a>`).join("")}</div>
+    <button class="btn primary j-exam" id="exam">🏆 Prüfung starten</button>
+    <p class="muted" style="text-align:center;font-size:.85rem">10 Fragen zu den Wörtern. Ab 7 richtigen ist das Level geschafft: ⭐ 7–8 · ⭐⭐ 9 · ⭐⭐⭐ alle 10${ps.length > 1 ? (j.mode === "local2" ? ". Ihr seid abwechselnd dran, beide müssen bestehen." : ". Jeder macht die Prüfung auf seinem Handy.") : ""}.</p>
+  </div>`;
+  C.app.querySelectorAll(".m-step").forEach(a => a.addEventListener("click", () => { seen[a.dataset.k] = true; C.save(); }));
+  C.$("#exam").onclick = () => exam(j, x);
+}
+
+// A Quran stop: the words with one ayah each, played in al-Husary's recitation.
+let qAudio = null;
+function playAyah(ref, btn) {
+  const [su, ay] = ref.split(":").map(Number); if (!su || !ay) return;
+  if (qAudio) { qAudio.pause(); document.querySelectorAll(".q-play.on").forEach(b => b.classList.remove("on")); if (qAudio.ref === ref) return (qAudio = null); }
+  qAudio = new Audio(`https://everyayah.com/data/Husary_128kbps/${String(su).padStart(3, "0")}${String(ay).padStart(3, "0")}.mp3`); qAudio.ref = ref;
+  btn && btn.classList.add("on"); qAudio.onended = () => { btn && btn.classList.remove("on"); qAudio = null; };
+  qAudio.play().catch(() => { btn && btn.classList.remove("on"); toast("Audio geht gerade nicht, bist du online?"); });
+}
+function quranPage(key, tab) {
+  const x = stopBy(key); if (!x || x.kind !== "quran") return home();
+  const s = st(), inJ = s.activeJ && s.activeJ.n === x.key && jById(s.activeJ.id);
+  const back = inJ ? `#/course/j/${s.activeJ.id}/${x.key}` : "#/course/free";
+  if (tab === "play") return Games.open({ title: x.title, icon: x.icon, back, kn: "Deutsch", tg: "Arabisch", entries: () => stopEntries(x) });
+  C.setBar(`<a class="btn ghost small" href="${back}">← ${inJ ? "Mission" : "Lektionen"}</a>`);
+  const nisa = x.key === "nisa";
+  C.app.innerHTML = `<div class="lvl-page course">
+    <div class="lvl-title"><span class="lvl-n big q">${x.icon}</span><div><h1>${esc(x.title)}</h1><div class="muted">${esc(x.q.de)}</div></div></div>
+    <p class="muted">${nisa ? "Die 10 Wörter, die in Sura An-Nisa am häufigsten vorkommen, gezählt mit allen Formen und Vorsilben (وَ, فَ, بِ, لِ, ٱلْ). Kleine Wörter wie مِنْ, فِي, إِنَّ sind hier weggelassen, die kennst du schon aus den 50%-Listen. Jede Beispiel-Ayah stammt aus An-Nisa." : "Aus der Quran Wortsuche. Tippe ▶ und hör die Ayah von al-Husary, 🔊 spricht nur das Wort."}</p>
+    <div class="q-words">${x.q.words.map(([ar, de, ref, exAr, exDe, note, cnt], i) => `<div class="q-word" data-i="${i}">
+      <div class="q-top">${cnt ? `<span class="q-rank">${i + 1}</span>` : ""}<span class="q-ar" dir="rtl">${esc(ar)}</span><span class="q-de">${esc(de)}</span>${cnt ? `<span class="q-cnt">≈ ${cnt}×</span>` : ""}<button class="say">🔊</button></div>
+      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div><div class="q-ex-ar" dir="rtl">${esc(exAr)}</div><div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
+      ${note ? `<small class="q-note">${esc(note)}</small>` : ""}</div>`).join("")}</div>
+    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn primary" href="#/course/q/${x.key}/play">🎮 Üben</a></div>
+  </div>`;
+  C.app.querySelectorAll(".q-word").forEach(r => r.querySelector(".say").onclick = () => speak(x.q.words[+r.dataset.i][0].split(" / ")[0]));
+  C.app.querySelectorAll(".q-play").forEach(b => b.onclick = () => playAyah(b.dataset.ref, b));
 }
 const starsFor = (score, total) => { const p = score / total; return p >= 1 ? 3 : p >= .9 ? 2 : p >= .7 ? 1 : 0; };
-function exam(j, les) {
-  const ps = players(j), n = les.n;
+function exam(j, x) {
+  const ps = players(j), n = x.key, pos = posOf(n);
   const myKey = j.mode === "online" ? C.myUid() : null;
-  const src = { title: `Prüfung · Level ${n}`, icon: "🏆", back: `#/course/j/${j.id}/${n}`, kn: "Deutsch", tg: "Arabisch", entries: () => gameEntries(les),
+  const src = { title: `Prüfung · ${x.title}`, icon: "🏆", back: `#/course/j/${j.id}/${n}`, kn: "Deutsch", tg: "Arabisch", entries: () => stopEntries(x),
     onQuit: () => mission(j.id, n),
     onFinish: res => {
       const results = j.mode === "local2" ? ps.map((p, i) => ({ p, score: res.players[i].score })) : [{ p: ps.find(p => p.key === (myKey || "me")) || ps[0], score: res.players[0].score }];
       results.forEach(r => { r.stars = starsFor(r.score, res.total); if (r.stars) setStars(j, n, r.p.key, r.stars); });
-      const allPassed = passed(j, n), next = LS().find(l => l.n === n + 1);
+      const allPassed = passed(j, n), next = STOPS()[pos];
       C.app.innerHTML = `<div class="g-page end"><div class="g-trophy">${results.every(r => r.stars) ? "🏆" : "💪"}</div>
         ${results.map(r => `<div class="ex-res"><b>${avatar(r.p)} ${esc(r.p.name)}</b><span>${r.score} / ${res.total}</span>${starRow(r.stars)}<small>${r.stars ? "Bestanden!" : "Noch nicht bestanden, ab 7 richtigen."}</small></div>`).join("")}
-        ${allPassed ? `<h2>${next ? `🔓 Level ${n + 1} ist frei!` : "🎉 Alle Level geschafft!"}</h2>` : j.mode === "online" && results[0].stars ? `<p class="muted">Sobald dein Mitspieler auch bestanden hat, öffnet sich Level ${n + 1}.</p>` : ""}
+        ${allPassed ? `<h2>${next ? `🔓 Level ${pos + 1} ist frei: ${esc(next.title)}` : "🎉 Alle Level geschafft!"}</h2>` : j.mode === "online" && results[0].stars ? `<p class="muted">Sobald dein Mitspieler auch bestanden hat, öffnet sich Level ${pos + 1}.</p>` : ""}
         <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="again">↻ Nochmal</button><a class="btn primary" href="#/course/map/${j.id}">🗺️ Zur Karte</a></div></div>`;
-      C.$("#again").onclick = () => exam(j, les);
+      C.$("#again").onclick = () => exam(j, x);
     } };
   const names = j.mode === "local2" ? ps.map(p => p.name) : [ps.find(p => p.key === (myKey || "me"))?.name || "Du"];
   Games.play(src, "quiz", { mode: j.mode === "local2" ? "hot" : "solo", dir: Math.random() < .5 ? 0 : 1, seed: Math.floor(Math.random() * 1e9), names });
@@ -302,7 +369,7 @@ function exam(j, les) {
 function refresh(id) {
   const h = location.hash;
   if (h === `#/course/map/${id}`) viewMap(id);
-  else if (h.startsWith(`#/course/j/${id}/`) && !Games.isPlaying() && C.app.querySelector(".m-steps")) mission(id, +h.split("/").pop());
+  else if (h.startsWith(`#/course/j/${id}/`) && !Games.isPlaying() && C.app.querySelector(".m-steps")) mission(id, decodeURIComponent(h.split("/").pop()));
 }
 
 function route(parts) { // ["course", …]
@@ -310,7 +377,8 @@ function route(parts) { // ["course", …]
   if (parts[1] === "free") return freemode();
   if (parts[1] === "new") return newJourney();
   if (parts[1] === "map") return viewMap(parts[2]);
-  if (parts[1] === "j") return mission(parts[2], +parts[3]);
+  if (parts[1] === "j") return mission(parts[2], parts[3]);
+  if (parts[1] === "q") return quranPage(parts[2], parts[3]);
   return lesson(+parts[1], parts[2]);
 }
 return { init(ctx) { C = ctx; }, route, refresh, journeys: () => J(), jById,

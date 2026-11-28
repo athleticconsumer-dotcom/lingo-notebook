@@ -432,3 +432,26 @@ textarea.blank,.own textarea{resize:none;overflow:hidden;display:block;white-spa
 .ex-res{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;max-width:320px}
 .ex-res .stars i{font-size:1.8rem}
 .j-card .progress{margin-top:4px}
+
+/* Quran stops on the course map */
+.j-node.qn .jn-num{background:radial-gradient(circle at 35% 30%,#8fd3b0,#1d8f4e);box-shadow:0 6px 0 #11653a,0 10px 18px rgba(0,0,0,.25);color:#fff;font-size:1.5rem}
+.j-node.qn.nisa .jn-num{background:radial-gradient(circle at 35% 30%,#f7c6dc,#b0367f);box-shadow:0 6px 0 #7a2058,0 10px 18px rgba(0,0,0,.25)}
+.j-node.qn.done .jn-num{background:radial-gradient(circle at 35% 30%,#ffe27a,#e0a51b);box-shadow:0 6px 0 #a87508,0 10px 18px rgba(0,0,0,.25)}
+.j-node.qn.locked .jn-num{background:#b9ad99;box-shadow:0 6px 0 #8c8172;font-size:1.3rem}
+.jn-tag{display:block;font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+.lvl-n.q{background:#1d8f4e;font-size:1.4rem}
+.lvl.q{border-color:#1d8f4e55}
+.q-words{display:flex;flex-direction:column;gap:10px}
+.q-word{border:1px solid var(--line);border-left:4px solid #1d8f4e;border-radius:12px;padding:10px 12px;background:var(--paper)}
+.q-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.q-rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#b0367f;color:#fff;font-size:.8rem;font-weight:700}
+.q-ar{font-size:1.6rem;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif}
+.q-de{font-weight:600}
+.q-cnt{font-size:.8rem;color:#b0367f;font-weight:700}
+.q-top .say{margin-left:auto}
+.q-ex{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.q-play{flex:none;width:34px;height:34px;border-radius:50%;border:none;background:#1d8f4e;color:#fff;cursor:pointer;font-size:.9rem}
+.q-play.on{background:#b0367f;animation:pulse 1.4s infinite}
+.q-ex-ar{font-size:1.25rem;line-height:2;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif}
+.q-ex-de{font-size:.9rem}
+.q-note{display:block;margin-top:6px;color:var(--muted,#666)}
