@@ -539,3 +539,8 @@ html[data-theme=dark] .j-node.soon .jn-num{background:radial-gradient(circle at 
 /* printing always uses light paper */
 @media print{ html[data-theme=dark]{--paper:#fff;--paper-2:#f3ecdf;--ink:#1f2a37;--ink-soft:#5b6472;--line:#d9cfbf;--card:#fff;--ty-n:#2f5d9e;--ty-v:#c0392b;--ty-p:#2e7d4f;--ty-pr:#1f2a37} }
 html[data-theme=dark] .choice.on span{color:#4b5563}
+.q-scene{margin:-4px -4px 14px;border-radius:14px;overflow:hidden;line-height:0;box-shadow:var(--shadow)}
+.q-scene svg{width:100%;height:auto;display:block;aspect-ratio:400/230}
+.q-pic{align-self:center;font-size:1.6rem;margin-left:6px;order:-1}
+.q-gpic{text-align:center;font-size:2.6rem;margin:4px 0}
+@media print{ .q-scene{box-shadow:none} }

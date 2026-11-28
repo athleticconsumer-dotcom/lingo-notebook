@@ -389,8 +389,8 @@ function qStory(x) {
   const draw = () => {
     C.$("#qBody").innerHTML = `<div class="dlg-tools"><label class="toggle"><input type="checkbox" id="qDe" ${s.qde ? "checked" : ""}> Deutsch unter jedem Wort</label>
         <label class="toggle"><input type="checkbox" id="qMark" ${s.qmark ? "checked" : ""}> Listenwörter markieren</label><button class="btn small" id="qAll">🔊 Ganze Geschichte</button></div>${legend()}
-      <div class="kitab-print q-story ${s.qmark ? "mark" : ""}"><h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
-      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${parseA(str).map(w => tokBlock(w, s.qde, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
+      <div class="kitab-print q-story ${s.qmark ? "mark" : ""}">${window.STORY_ART ? `<div class="q-scene">${STORY_ART.scene(x.key)}</div>` : ""}<h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
+      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${window.STORY_ART && STORY_ART.pic(x.key, i) ? `<span class="q-pic">${STORY_ART.pic(x.key, i)}</span>` : ""}${parseA(str).map(w => tokBlock(w, s.qde, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
       <div class="row" style="justify-content:center;margin-top:18px"><a class="btn primary" href="#/course/q/${x.key}/games">🎮 Zu den Spielen</a></div>`;
     C.$("#qDe").onchange = e => { s.qde = e.target.checked; C.save(); draw(); };
     C.$("#qMark").onchange = e => { s.qmark = e.target.checked; C.save(); draw(); };
@@ -443,10 +443,11 @@ function qRound() {
   const g = QS_, r = g.rounds[g.i], [ic, title] = QG[g.kind];
   if (!r) return qEnd();
   const head = `<div class="g-head"><span>${ic} ${title}</span><span>${g.i + 1} / ${g.rounds.length}</span><span>✓ ${g.score}</span></div>`;
-  let body = "";
-  if (g.kind === "gap") body = `<div class="k-words q-big" dir="rtl">${r.l.w.map((w, i) => i === r.i ? `<span class="kb gapbox"><span class="kb-ar">＿＿</span><span class="kb-de">${esc(w.gl)}</span></span>` : tokBlock(w)).join("")}</div>
+  let body = ""; const pic = window.STORY_ART && r.l ? STORY_ART.pic(g.x.key, AN(g.x.key).story.lines.findIndex(l => l[0] === r.l.str)) : "";
+  const picHtml = pic ? `<div class="q-gpic">${pic}</div>` : "";
+  if (g.kind === "gap") body = `${picHtml}<div class="k-words q-big" dir="rtl">${r.l.w.map((w, i) => i === r.i ? `<span class="kb gapbox"><span class="kb-ar">＿＿</span><span class="kb-de">${esc(w.gl)}</span></span>` : tokBlock(w)).join("")}</div>
       <p class="k-tr" style="text-align:center">${esc(r.l.de)}</p><div class="q-opts">${r.opts.map(o => `<button class="q-opt ar" data-v="${esc(o)}" dir="rtl">${esc(o)}</button>`).join("")}</div>`;
-  if (g.kind === "trans") body = `<div class="k-words q-big" dir="rtl">${r.l.w.map(w => tokBlock(w, false)).join("")}</div><button class="btn small" id="qSay" style="display:block;margin:6px auto">🔊 Anhören</button>
+  if (g.kind === "trans") body = `${picHtml}<div class="k-words q-big" dir="rtl">${r.l.w.map(w => tokBlock(w, false)).join("")}</div><button class="btn small" id="qSay" style="display:block;margin:6px auto">🔊 Anhören</button>
       <div class="q-opts col">${r.opts.map(o => `<button class="q-opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   if (g.kind === "colors") body = `<p class="muted" style="text-align:center">Welche Wortart ist das markierte Stück? Bedeutung: <b>${esc(r.gl)}</b></p>
       <div class="q-color-word" dir="rtl">${r.whole.segs.map(([t]) => `<span class="${t === r.t ? "hl" : "dim"}">${esc(t)}</span>`).join("")}</div>
