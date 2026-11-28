@@ -455,3 +455,42 @@ textarea.blank,.own textarea{resize:none;overflow:hidden;display:block;white-spa
 .q-ex-ar{font-size:1.25rem;line-height:2;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif}
 .q-ex-de{font-size:.9rem}
 .q-note{display:block;margin-top:6px;color:var(--muted,#666)}
+
+/* Quran stops: colour-coded ayat, story and games */
+.q-ex .k-words{margin:0}
+.q-ex .kb-ar{font-size:1.45rem}
+.q-word{border-left-width:5px}
+.kb-p .kb-ar{color:var(--ink-soft)}
+.q-story.mark .kb.star{background:#fff3c4;border-radius:8px;box-shadow:0 0 0 3px #fff3c4}
+.k-words .say{align-self:center;margin-right:auto}
+.q-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.q-game{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;text-decoration:none}
+.q-game:hover{border-color:#1d8f4e}
+.q-gic{font-size:1.8rem}
+.q-game b{display:block}.q-game small{display:block;color:var(--ink-soft);font-size:.8rem}
+.q-best{color:#1d8f4e!important;font-weight:600;margin-top:2px}
+.qg .g-head{display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px;color:var(--ink-soft)}
+.q-big{justify-content:center;margin:14px 0}
+.gapbox .kb-ar{color:#b0367f;letter-spacing:2px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.q-opts.col{grid-template-columns:1fr}
+.q-opt{padding:14px 10px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;color:inherit}
+.q-opt.ar{font-family:"Noto Naskh Arabic",serif;font-size:1.5rem}
+.q-opt.good{border-color:#1d8f4e;background:#e3f4ea}.q-opt.bad{border-color:#c0392b;background:#fbe4e1}
+.colb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.colb i{width:26px;height:26px;border-radius:50%;background:var(--c);display:block}
+.colb small{color:var(--ink-soft)}
+.q-color-word{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:3rem;margin:10px 0}
+.q-color-word .hl{color:var(--ink);background:#fff3c4;border-radius:6px;padding:0 2px}
+.q-color-word .dim{color:#c9bfae}
+.q-slot{min-height:84px;border:2px dashed var(--line);border-radius:12px;padding:8px;justify-content:center;align-items:center}
+.q-slot.good{border-color:#1d8f4e;background:#e3f4ea}.q-slot.bad{border-color:#c0392b;background:#fbe4e1}
+.q-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.q-tile{font-family:"Noto Naskh Arabic",serif;font-size:1.5rem;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);cursor:pointer}
+.q-tile:disabled{opacity:.25}
+.q-fb{text-align:center;margin:16px 0 10px;font-size:1.05rem}
+.q-fb.ok{color:#1d8f4e}.q-fb.no{color:#c0392b}
+#qFb{text-align:center}
+.q-top .say,.k-words .say{position:static;transform:none;flex:none;cursor:pointer}
+.kb.kb-p{min-width:0}
+.kb-p .kb-ar{font-size:1.3rem}

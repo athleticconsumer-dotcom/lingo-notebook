@@ -308,7 +308,7 @@ function qMission(j, x, ps, seen, pos) {
     <div class="lvl-title"><span class="lvl-n big q">${pos}</span><div><h1>${x.icon} ${esc(x.title)}</h1><div class="muted">${esc(x.q.de)}</div></div></div>
     <div class="j-scores">${ps.map(p => `<span>${avatar(p)} ${esc(p.name)} ${starRow(starsOf(j, n, p.key))}</span>`).join("")}</div>
     <h2>🎯 Mission</h2>
-    <div class="m-steps">${[["words", "📖", "Wörter mit Ayat lernen", `${ws.length} Wörter, jedes mit einer Ayah zum Anhören (al-Husary)`], ["play", "🎮", "Üben", "Memory, Quiz und Schreiben mit diesen Wörtern"]]
+    <div class="m-steps">${[["words", "📖", "Wörter mit Ayat lernen", `${ws.length} Wörter, jedes mit einer farbigen Ayah zum Anhören (al-Husary)`], ["story", "📜", "Geschichte lesen", AN(n) ? `„${AN(n).story.de}“, mit den Wörtern der Liste` : "kommt bald"], ["games", "🎮", "Spiele", "Lücken, Satzbau, Farben, Übersetzen, Memory, Quiz, Schreiben"]]
       .map(([k, ic, t, d], i) => `<a class="m-step ${seen[k] ? "done" : ""}" href="#/course/q/${n}/${k}" data-k="${k}"><span class="m-n">${seen[k] ? "✓" : i + 1}</span><span class="m-ic">${ic}</span><div><b>${t}</b><small>${esc(d)}</small></div><span>›</span></a>`).join("")}</div>
     <button class="btn primary j-exam" id="exam">🏆 Prüfung starten</button>
     <p class="muted" style="text-align:center;font-size:.85rem">10 Fragen zu den Wörtern. Ab 7 richtigen ist das Level geschafft: ⭐ 7–8 · ⭐⭐ 9 · ⭐⭐⭐ alle 10${ps.length > 1 ? (j.mode === "local2" ? ". Ihr seid abwechselnd dran, beide müssen bestehen." : ". Jeder macht die Prüfung auf seinem Handy.") : ""}.</p>
@@ -326,24 +326,166 @@ function playAyah(ref, btn) {
   btn && btn.classList.add("on"); qAudio.onended = () => { btn && btn.classList.remove("on"); qAudio = null; };
   qAudio.play().catch(() => { btn && btn.classList.remove("on"); toast("Audio geht gerade nicht, bist du online?"); });
 }
+// ---- Colour-coded words: "seg/type+seg/type=German", words split by " | ", * marks a word of the list.
+const AN = k => (window.QURAN_ANNOT || {})[k];
+function parseA(str) {
+  return String(str || "").split(" | ").map(tok => {
+    tok = tok.trim(); if (!tok.includes("/")) return { punct: tok };
+    const star = tok.includes("*"); tok = tok.replace(/\*/g, "");
+    const eq = tok.indexOf("="), segs = (eq < 0 ? tok : tok.slice(0, eq)).split("+").map(x => { const i = x.lastIndexOf("/"); return [x.slice(0, i), x.slice(i + 1)]; });
+    return { star, gl: eq < 0 ? "" : tok.slice(eq + 1), segs, ar: segs.map(z => z[0]).join("") };
+  });
+}
+const tyColor = t => (TY()[t] || {}).color || "inherit";
+const colAr = segs => segs.map(([txt, ty]) => `<span style="color:${tyColor(ty)}">${esc(txt)}</span>`).join("");
+const tokBlock = (w, de = true, extra = "") => w.punct ? `<span class="kb kb-p"><span class="kb-ar">${esc(w.punct)}</span></span>`
+  : `<span class="kb ${extra}"><span class="kb-ar" dir="rtl">${colAr(w.segs)}</span>${de ? `<span class="kb-de" dir="ltr">${esc(w.gl)}</span>` : ""}</span>`;
+const lineHtml = (str, de = true) => `<div class="k-words" dir="rtl">${parseA(str).map(w => tokBlock(w, de)).join("")}</div>`;
+const plainAr = str => parseA(str).map(w => w.punct || w.ar).join(" ").replace(/ ([.،؟!:])/g, "$1");
+const shuffleA = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// All words of a stop for Memory, Quiz and Writing: the list words plus nouns and verbs from the story and the ayat.
+function bigEntries(x) {
+  const a = AN(x.key), out = stopEntries(x), seen = new Set(out.map(e => Games.norm(e.a)));
+  if (!a) return out;
+  [...a.ex, ...a.story.lines.map(l => l[0])].forEach(str => parseA(str).forEach(w => {
+    if (!w.segs || w.segs.length !== 1 || !["n", "v"].includes(w.segs[0][1]) || !w.gl || w.ar.length < 3) return;
+    const k = Games.norm(w.ar); if (seen.has(k)) return; seen.add(k); out.push({ q: w.gl, a: w.ar });
+  }));
+  return out;
+}
+
+const QTABS = [["words", "📖 Wörter & Ayat"], ["story", "📜 Geschichte"], ["games", "🎮 Spiele"]];
 function quranPage(key, tab) {
   const x = stopBy(key); if (!x || x.kind !== "quran") return home();
   const s = st(), inJ = s.activeJ && s.activeJ.n === x.key && jById(s.activeJ.id);
-  const back = inJ ? `#/course/j/${s.activeJ.id}/${x.key}` : "#/course/free";
-  if (tab === "play") return Games.open({ title: x.title, icon: x.icon, back, kn: "Deutsch", tg: "Arabisch", entries: () => stopEntries(x) });
+  const back = inJ ? `#/course/j/${s.activeJ.id}/${x.key}` : "#/course/free", here = `#/course/q/${x.key}`;
+  if (tab === "play") return Games.open({ title: x.title, icon: x.icon, back: `${here}/games`, kn: "Deutsch", tg: "Arabisch", entries: () => stopEntries(x) });
+  if (tab === "playall") return Games.open({ title: x.title + " · alle Wörter", icon: x.icon, back: `${here}/games`, kn: "Deutsch", tg: "Arabisch", entries: () => bigEntries(x) });
+  if (["gap", "order", "colors", "trans"].includes(tab)) return qGame(x, tab);
+  tab = QTABS.some(t => t[0] === tab) ? tab : "words";
   C.setBar(`<a class="btn ghost small" href="${back}">← ${inJ ? "Mission" : "Lektionen"}</a>`);
-  const nisa = x.key === "nisa";
   C.app.innerHTML = `<div class="lvl-page course">
     <div class="lvl-title"><span class="lvl-n big q">${x.icon}</span><div><h1>${esc(x.title)}</h1><div class="muted">${esc(x.q.de)}</div></div></div>
-    <p class="muted">${nisa ? "Die 10 Wörter, die in Sura An-Nisa am häufigsten vorkommen, gezählt mit allen Formen und Vorsilben (وَ, فَ, بِ, لِ, ٱلْ). Kleine Wörter wie مِنْ, فِي, إِنَّ sind hier weggelassen, die kennst du schon aus den 50%-Listen. Jede Beispiel-Ayah stammt aus An-Nisa." : "Aus der Quran Wortsuche. Tippe ▶ und hör die Ayah von al-Husary, 🔊 spricht nur das Wort."}</p>
-    <div class="q-words">${x.q.words.map(([ar, de, ref, exAr, exDe, note, cnt], i) => `<div class="q-word" data-i="${i}">
-      <div class="q-top">${cnt ? `<span class="q-rank">${i + 1}</span>` : ""}<span class="q-ar" dir="rtl">${esc(ar)}</span><span class="q-de">${esc(de)}</span>${cnt ? `<span class="q-cnt">≈ ${cnt}×</span>` : ""}<button class="say">🔊</button></div>
-      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div><div class="q-ex-ar" dir="rtl">${esc(exAr)}</div><div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
-      ${note ? `<small class="q-note">${esc(note)}</small>` : ""}</div>`).join("")}</div>
-    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn primary" href="#/course/q/${x.key}/play">🎮 Üben</a></div>
-  </div>`;
+    <div class="c-tabs">${QTABS.map(([k, l]) => `<a class="${k === tab ? "on" : ""}" href="${here}/${k}">${l}</a>`).join("")}</div>
+    <div id="qBody"></div></div>`;
+  ({ words: qWords, story: qStory, games: qGames })[tab](x);
+}
+
+function qWords(x) {
+  const a = AN(x.key), ts = a ? a.t.split(" ") : [], nisa = x.key === "nisa";
+  C.$("#qBody").innerHTML = `<p class="muted">${nisa ? "Die 10 Wörter, die in Sura An-Nisa am häufigsten vorkommen, gezählt mit allen Formen und Vorsilben (وَ, فَ, بِ, لِ, ٱلْ). Kleine Wörter wie مِنْ, فِي, إِنَّ sind hier weggelassen, die kennst du schon aus den 50%-Listen. Jede Beispiel-Ayah stammt aus An-Nisa." : "Tippe ▶ und hör die Ayah von al-Husary, 🔊 spricht nur das Wort."}</p>${legend()}
+    <div class="q-words">${x.q.words.map(([ar, de, ref, exAr, exDe, note, cnt], i) => `<div class="q-word" data-i="${i}" style="border-left-color:${tyColor(ts[i])}">
+      <div class="q-top">${cnt ? `<span class="q-rank">${i + 1}</span>` : ""}<span class="q-ar" dir="rtl" style="color:${tyColor(ts[i])}">${esc(ar)}</span><span class="q-de">${esc(de)}</span>${cnt ? `<span class="q-cnt">≈ ${cnt}×</span>` : ""}<button class="say">🔊</button></div>
+      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div style="flex:1">${a && a.ex[i] ? lineHtml(a.ex[i]) : `<div class="q-ex-ar" dir="rtl">${esc(exAr)}</div>`}<div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
+      ${note ? `<small class="q-note">${esc(note)}</small>` : ""}</div>`).join("")}</div>`;
   C.app.querySelectorAll(".q-word").forEach(r => r.querySelector(".say").onclick = () => speak(x.q.words[+r.dataset.i][0].split(" / ")[0]));
   C.app.querySelectorAll(".q-play").forEach(b => b.onclick = () => playAyah(b.dataset.ref, b));
+}
+
+function qStory(x) {
+  const a = AN(x.key), s = st(); if (!a) return (C.$("#qBody").innerHTML = `<p class="muted">Für diese Liste gibt es noch keine Geschichte.</p>`);
+  if (s.qde === undefined) s.qde = true;
+  const draw = () => {
+    C.$("#qBody").innerHTML = `<div class="dlg-tools"><label class="toggle"><input type="checkbox" id="qDe" ${s.qde ? "checked" : ""}> Deutsch unter jedem Wort</label>
+        <label class="toggle"><input type="checkbox" id="qMark" ${s.qmark ? "checked" : ""}> Listenwörter markieren</label><button class="btn small" id="qAll">🔊 Ganze Geschichte</button></div>${legend()}
+      <div class="kitab-print q-story ${s.qmark ? "mark" : ""}"><h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
+      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${parseA(str).map(w => tokBlock(w, s.qde, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
+      <div class="row" style="justify-content:center;margin-top:18px"><a class="btn primary" href="#/course/q/${x.key}/games">🎮 Zu den Spielen</a></div>`;
+    C.$("#qDe").onchange = e => { s.qde = e.target.checked; C.save(); draw(); };
+    C.$("#qMark").onchange = e => { s.qmark = e.target.checked; C.save(); draw(); };
+    C.$("#qBody").querySelectorAll(".k-line").forEach(l => l.querySelector(".say").onclick = () => speak(plainAr(a.story.lines[+l.dataset.i][0])));
+    C.$("#qAll").onclick = () => speak(a.story.lines.map(l => plainAr(l[0])).join(" "));
+  };
+  draw();
+}
+
+const QG = { gap: ["🧩", "Lücken füllen", "Welches Listenwort fehlt in der Geschichte?"], order: ["🔀", "Satzbau", "Bring die Wörter eines Satzes in die richtige Reihenfolge."],
+  colors: ["🎨", "Wortarten-Farben", "Nomen, Verb, Partikel oder Pronomen? Tipp die richtige Stiftfarbe."], trans: ["💬", "Was heißt der Satz?", "Lies den arabischen Satz und wähle die Übersetzung."] };
+function qGames(x) {
+  const best = (st().qbest ||= {})[x.key] || {};
+  C.$("#qBody").innerHTML = `<h3>Mit der Geschichte und den Ayat</h3><div class="q-games">${Object.entries(QG).map(([k, [ic, t, d]]) => `<a class="q-game" href="#/course/q/${x.key}/${k}"><span class="q-gic">${ic}</span><div><b>${t}</b><small>${d}</small>${best[k] != null ? `<small class="q-best">Bestes Ergebnis: ${best[k]}%</small>` : ""}</div></a>`).join("")}</div>
+    <h3 style="margin-top:22px">Memory, Quiz und Schreiben</h3><div class="q-games">
+      <a class="q-game" href="#/course/q/${x.key}/play"><span class="q-gic">📋</span><div><b>Nur die Listenwörter</b><small>${stopEntries(x).length} Wörter</small></div></a>
+      <a class="q-game" href="#/course/q/${x.key}/playall"><span class="q-gic">📚</span><div><b>Alle Wörter aus Liste, Geschichte und Ayat</b><small>${bigEntries(x).length} Wörter</small></div></a></div>`;
+}
+
+function qRounds(x, kind) {
+  const a = AN(x.key); if (!a) return [];
+  const lines = a.story.lines.map(([str, de]) => ({ w: parseA(str), str, de }));
+  if (kind === "gap") {
+    const pool = [...new Set(lines.flatMap(l => l.w.filter(w => w.star).map(w => w.ar)))];
+    return shuffleA(lines.flatMap(l => l.w.map((w, i) => w.star ? { l, i } : null).filter(Boolean))).slice(0, 10).map(({ l, i }) => {
+      const right = l.w[i].ar, wrong = shuffleA(pool.filter(p => Games.norm(p) !== Games.norm(right))).slice(0, 3);
+      return { l, i, right, opts: shuffleA([right, ...wrong]) };
+    });
+  }
+  if (kind === "order") return shuffleA(lines.filter(l => { const n = l.w.filter(w => w.segs).length; return n >= 3 && n <= 8; })).slice(0, 8).map(l => ({ l, words: l.w.filter(w => w.segs) }));
+  if (kind === "trans") return shuffleA(lines).slice(0, 10).map(l => ({ l, right: l.de, opts: shuffleA([l.de, ...shuffleA(lines.filter(o => o !== l).map(o => o.de)).slice(0, 3)]) }));
+  if (kind === "colors") {
+    const all = [...a.ex, ...lines.map(l => l.str)].flatMap(str => parseA(str)).flatMap(w => w.segs ? w.segs.map(([t, ty]) => ({ t, ty, gl: w.gl, whole: w })) : []).filter(z => z.t.replace(/[ً-ٰٟۖ-ۭ]/g, "").length >= 2);
+    const by = {}; all.forEach(z => (by[z.ty] ||= []).push(z));
+    const out = []; for (let i = 0; i < 12; i++) { const types = Object.keys(by); const ty = types[i % types.length]; out.push(by[ty][Math.floor(Math.random() * by[ty].length)]); }
+    return shuffleA(out);
+  }
+  return [];
+}
+
+let QS_ = null;
+function qGame(x, kind) {
+  const [ic, title] = QG[kind], rounds = qRounds(x, kind);
+  C.setBar(`<a class="btn ghost small" href="#/course/q/${x.key}/games">← Spiele</a>`);
+  if (!rounds.length) return (C.app.innerHTML = `<div class="g-page"><p class="muted">Für diese Liste gibt es noch keine Geschichte.</p></div>`);
+  QS_ = { x, kind, rounds, i: 0, score: 0, picked: [] };
+  qRound();
+}
+function qRound() {
+  const g = QS_, r = g.rounds[g.i], [ic, title] = QG[g.kind];
+  if (!r) return qEnd();
+  const head = `<div class="g-head"><span>${ic} ${title}</span><span>${g.i + 1} / ${g.rounds.length}</span><span>✓ ${g.score}</span></div>`;
+  let body = "";
+  if (g.kind === "gap") body = `<div class="k-words q-big" dir="rtl">${r.l.w.map((w, i) => i === r.i ? `<span class="kb gapbox"><span class="kb-ar">＿＿</span><span class="kb-de">${esc(w.gl)}</span></span>` : tokBlock(w)).join("")}</div>
+      <p class="k-tr" style="text-align:center">${esc(r.l.de)}</p><div class="q-opts">${r.opts.map(o => `<button class="q-opt ar" data-v="${esc(o)}" dir="rtl">${esc(o)}</button>`).join("")}</div>`;
+  if (g.kind === "trans") body = `<div class="k-words q-big" dir="rtl">${r.l.w.map(w => tokBlock(w, false)).join("")}</div><button class="btn small" id="qSay" style="display:block;margin:6px auto">🔊 Anhören</button>
+      <div class="q-opts col">${r.opts.map(o => `<button class="q-opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  if (g.kind === "colors") body = `<p class="muted" style="text-align:center">Welche Wortart ist das markierte Stück? Bedeutung: <b>${esc(r.gl)}</b></p>
+      <div class="q-color-word" dir="rtl">${r.whole.segs.map(([t]) => `<span class="${t === r.t ? "hl" : "dim"}">${esc(t)}</span>`).join("")}</div>
+      <div class="q-opts">${Object.entries(TY()).map(([k, v]) => `<button class="q-opt colb" data-v="${k}" style="--c:${v.color}"><i></i>${esc(v.name)}<small>${esc(v.pen)}</small></button>`).join("")}</div>`;
+  if (g.kind === "order") {
+    g.picked = [];
+    body = `<p class="k-tr" style="text-align:center;font-size:1rem">${esc(r.l.de)}</p><div class="q-slot k-words" dir="rtl" id="qSlot"></div>
+      <div class="q-tiles" dir="rtl" id="qTiles">${shuffleA(r.words.map((w, i) => i)).map(i => `<button class="q-tile" data-i="${i}">${colAr(r.words[i].segs)}</button>`).join("")}</div>
+      <div class="row" style="justify-content:center"><button class="btn ghost small" id="qUndo">↶ Zurück</button></div>`;
+  }
+  C.app.innerHTML = `<div class="g-page qg">${head}${body}<div id="qFb"></div></div>`;
+  if (g.kind === "trans") { C.$("#qSay").onclick = () => speak(plainAr(r.l.str)); }
+  const next = ok => { if (ok) g.score++; const fb = C.$("#qFb"); fb.innerHTML = `<div class="q-fb ${ok ? "ok" : "no"}">${ok ? "✓ Richtig!" : `✗ Richtig ist: <b dir="rtl">${esc(g.kind === "colors" ? TY()[r.ty].name : g.kind === "order" ? plainAr(r.l.str) : r.right)}</b>`}</div><button class="btn primary" id="qNext">Weiter →</button>`; C.$("#qNext").onclick = () => { g.i++; qRound(); }; C.$("#qNext").focus(); };
+  if (g.kind !== "order") C.app.querySelectorAll(".q-opt").forEach(b => b.onclick = () => {
+    if (C.$("#qNext")) return;
+    const ok = g.kind === "colors" ? b.dataset.v === r.ty : b.dataset.v === r.right;
+    b.classList.add(ok ? "good" : "bad");
+    if (!ok) C.app.querySelectorAll(".q-opt").forEach(o => { if (g.kind === "colors" ? o.dataset.v === r.ty : o.dataset.v === r.right) o.classList.add("good"); });
+    if (g.kind === "gap" && ok) speak(r.right);
+    next(ok);
+  });
+  if (g.kind === "order") {
+    const slot = C.$("#qSlot");
+    const redraw = () => { slot.innerHTML = g.picked.map(i => tokBlock(r.words[i], false)).join("") || `<span class="muted" style="font-size:.85rem">Tippe die Wörter unten in der richtigen Reihenfolge (von rechts nach links)</span>`;
+      C.app.querySelectorAll(".q-tile").forEach(t => t.disabled = g.picked.includes(+t.dataset.i)); };
+    redraw();
+    C.app.querySelectorAll(".q-tile").forEach(t => t.onclick = () => {
+      if (C.$("#qNext")) return; g.picked.push(+t.dataset.i); redraw();
+      if (g.picked.length === r.words.length) { const ok = g.picked.map(i => r.words[i].ar).join(" ") === r.words.map(w => w.ar).join(" "); slot.classList.add(ok ? "good" : "bad"); if (ok) speak(plainAr(r.l.str)); next(ok); }
+    });
+    C.$("#qUndo").onclick = () => { if (C.$("#qNext")) return; g.picked.pop(); redraw(); };
+  }
+}
+function qEnd() {
+  const g = QS_, pct = Math.round(g.score / g.rounds.length * 100), b = ((st().qbest ||= {})[g.x.key] ||= {});
+  const rec = b[g.kind] == null || pct > b[g.kind]; if (rec) { b[g.kind] = pct; C.save(); }
+  C.app.innerHTML = `<div class="g-page end"><div class="g-trophy">${pct >= 70 ? "🏆" : "💪"}</div><h2>${g.score} / ${g.rounds.length}</h2><p class="muted">${QG[g.kind][1]}${rec ? " · neuer Rekord!" : ""}</p>
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="qAgain">↻ Nochmal</button><a class="btn primary" href="#/course/q/${g.x.key}/games">🎮 Andere Spiele</a></div></div>`;
+  C.$("#qAgain").onclick = () => qGame(g.x, g.kind);
 }
 const starsFor = (score, total) => { const p = score / total; return p >= 1 ? 3 : p >= .9 ? 2 : p >= .7 ? 1 : 0; };
 function exam(j, x) {
