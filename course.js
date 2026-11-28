@@ -31,8 +31,9 @@ function gameEntries(les) {
 }
 
 // One word for the Kitab page: coloured parts, German below.
-const wordBlock = w => `<span class="kb"><span class="kb-ar" dir="rtl">${w.s.map(([txt, ty]) => `<span style="color:${(TY()[ty] || {}).color || "inherit"}">${esc(txt)}</span>`).join("")}</span><span class="kb-de" dir="ltr">${esc(w.d)}</span></span>`;
-const legend = () => `<div class="k-legend">${Object.values(TY()).map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)} · ${x.pen}</span>`).join("")}</div>`;
+const tyColor = t => TY()[t] ? `var(--ty-${t}, ${TY()[t].color})` : "inherit";
+const wordBlock = w => `<span class="kb"><span class="kb-ar" dir="rtl">${w.s.map(([txt, ty]) => `<span style="color:${tyColor(ty)}">${esc(txt)}</span>`).join("")}</span><span class="kb-de" dir="ltr">${esc(w.d)}</span></span>`;
+const legend = () => `<div class="k-legend">${Object.entries(TY()).map(([k, x]) => `<span><i style="background:${tyColor(k)}"></i>${esc(x.name)} · ${x.pen}</span>`).join("")}</div>`;
 
 function freemode() {
   st().activeJ = null; C.save();
@@ -73,7 +74,7 @@ function lesson(n, tab) {
 }
 
 function tWords(les) {
-  C.$("#cBody").innerHTML = `<div class="vocab">${les.words.map(([ar, de, ty], i) => `<div class="voc c-voc" style="border-left:4px solid ${(TY()[ty] || {}).color || "var(--line)"}" data-i="${i}">
+  C.$("#cBody").innerHTML = `<div class="vocab">${les.words.map(([ar, de, ty], i) => `<div class="voc c-voc" style="border-left:4px solid ${TY()[ty] ? tyColor(ty) : "var(--line)"}" data-i="${i}">
     <button class="say">🔊</button><span class="v-de">${esc(de)}</span><span class="v-ar" dir="rtl">${esc(ar)}</span></div>`).join("")}</div>${legend()}`;
   C.$("#cBody").querySelectorAll(".voc").forEach(r => r.querySelector(".say").onclick = () => speak(les.words[+r.dataset.i][0]));
 }
@@ -336,7 +337,6 @@ function parseA(str) {
     return { star, gl: eq < 0 ? "" : tok.slice(eq + 1), segs, ar: segs.map(z => z[0]).join("") };
   });
 }
-const tyColor = t => (TY()[t] || {}).color || "inherit";
 const colAr = segs => segs.map(([txt, ty]) => `<span style="color:${tyColor(ty)}">${esc(txt)}</span>`).join("");
 const tokBlock = (w, de = true, extra = "") => w.punct ? `<span class="kb kb-p"><span class="kb-ar">${esc(w.punct)}</span></span>`
   : `<span class="kb ${extra}"><span class="kb-ar" dir="rtl">${colAr(w.segs)}</span>${de ? `<span class="kb-de" dir="ltr">${esc(w.gl)}</span>` : ""}</span>`;
@@ -450,7 +450,7 @@ function qRound() {
       <div class="q-opts col">${r.opts.map(o => `<button class="q-opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   if (g.kind === "colors") body = `<p class="muted" style="text-align:center">Welche Wortart ist das markierte Stück? Bedeutung: <b>${esc(r.gl)}</b></p>
       <div class="q-color-word" dir="rtl">${r.whole.segs.map(([t]) => `<span class="${t === r.t ? "hl" : "dim"}">${esc(t)}</span>`).join("")}</div>
-      <div class="q-opts">${Object.entries(TY()).map(([k, v]) => `<button class="q-opt colb" data-v="${k}" style="--c:${v.color}"><i></i>${esc(v.name)}<small>${esc(v.pen)}</small></button>`).join("")}</div>`;
+      <div class="q-opts">${Object.entries(TY()).map(([k, v]) => `<button class="q-opt colb" data-v="${k}" style="--c:${tyColor(k)}"><i></i>${esc(v.name)}<small>${esc(v.pen)}</small></button>`).join("")}</div>`;
   if (g.kind === "order") {
     g.picked = [];
     body = `<p class="k-tr" style="text-align:center;font-size:1rem">${esc(r.l.de)}</p><div class="q-slot k-words" dir="rtl" id="qSlot"></div>

@@ -599,3 +599,13 @@ window.LN = {
 
 route();
 })();
+
+// Dark mode button in the top bar: 🌙 switches to dark, ☀️ back to light. The choice is remembered on this device.
+(function () {
+  const btn = document.getElementById("themeBtn"); if (!btn) return;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const apply = t => { document.documentElement.dataset.theme = t; btn.textContent = t === "dark" ? "☀️" : "🌙"; btn.title = t === "dark" ? "Heller Modus" : "Dark Mode"; if (meta) meta.content = t === "dark" ? "#12161d" : "#1f2a37"; };
+  apply(document.documentElement.dataset.theme || "light");
+  btn.onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("ln-theme", t); } catch {} apply(t); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", e => { let saved; try { saved = localStorage.getItem("ln-theme"); } catch {} if (!saved) apply(e.matches ? "dark" : "light"); });
+})();
