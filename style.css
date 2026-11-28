@@ -544,3 +544,14 @@ html[data-theme=dark] .choice.on span{color:#4b5563}
 .q-pic{align-self:center;font-size:1.6rem;margin-left:6px;order:-1}
 .q-gpic{text-align:center;font-size:2.6rem;margin:4px 0}
 @media print{ .q-scene{box-shadow:none} }
+
+/* German under the words is hidden until tapped */
+.reveal .kb:not(.kb-p){cursor:pointer}
+.reveal .kb:not(.kb-p) .kb-de{color:transparent;background:var(--paper-2);border-radius:5px;min-width:36px;min-height:1.2em;transition:color .15s,background .15s;user-select:none}
+.reveal .kb.open .kb-de{color:var(--ink-soft);background:transparent}
+.reveal .k-tr,.reveal .q-ex-de{color:transparent;background:var(--paper-2);border-radius:6px;cursor:pointer;user-select:none;transition:color .15s,background .15s}
+.reveal .k-tr.open,.reveal .q-ex-de.open{color:var(--ink-soft);background:transparent}
+.reveal .q-ex-de small{color:transparent}.reveal .q-ex-de.open small{color:var(--ink-soft)}
+.reveal-tip:empty{display:none}
+.reveal-tip{font-size:.85rem}
+@media print{ .reveal .kb-de,.reveal .k-tr,.reveal .q-ex-de,.reveal .q-ex-de small{color:#5b6472!important;background:none!important} .reveal-tip{display:none} }

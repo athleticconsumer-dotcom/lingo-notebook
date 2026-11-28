@@ -122,7 +122,8 @@ function tDialog(les) {
 function tKitab(les) {
   const [pa, pb] = les.people;
   C.$("#cBody").innerHTML = `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small" id="kPrint">🖨 Drucken</button></div>
-    <div class="kitab-print">${legend()}
+    <p class="muted reveal-tip">👆 Tippe auf ein Wort, dann siehst du die deutsche Bedeutung. Beim Drucken steht alles da.</p>
+    <div class="kitab-print reveal">${legend()}
       <h2 class="ar-t" dir="rtl" style="text-align:center">${les.ar}</h2>
       ${les.dialog.map(([sp, , de, words]) => `<div class="k-line"><div class="k-who" dir="rtl">${esc((sp === "A" ? pa : pb)[0])}:</div>
         <div class="k-words" dir="rtl">${words.map(wordBlock).join("")}</div><div class="k-tr">${esc(de)}</div></div>`).join("")}
@@ -377,7 +378,7 @@ function qWords(x) {
   C.$("#qBody").innerHTML = `<p class="muted">${nisa ? "Die 10 Wörter, die in Sura An-Nisa am häufigsten vorkommen, gezählt mit allen Formen und Vorsilben (وَ, فَ, بِ, لِ, ٱلْ). Kleine Wörter wie مِنْ, فِي, إِنَّ sind hier weggelassen, die kennst du schon aus den 50%-Listen. Jede Beispiel-Ayah stammt aus An-Nisa." : "Tippe ▶ und hör die Ayah von al-Husary, 🔊 spricht nur das Wort."}</p>${legend()}
     <div class="q-words">${x.q.words.map(([ar, de, ref, exAr, exDe, note, cnt], i) => `<div class="q-word" data-i="${i}" style="border-left-color:${tyColor(ts[i])}">
       <div class="q-top">${cnt ? `<span class="q-rank">${i + 1}</span>` : ""}<span class="q-ar" dir="rtl" style="color:${tyColor(ts[i])}">${esc(ar)}</span><span class="q-de">${esc(de)}</span>${cnt ? `<span class="q-cnt">≈ ${cnt}×</span>` : ""}<button class="say">🔊</button></div>
-      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div style="flex:1">${a && a.ex[i] ? lineHtml(a.ex[i]) : `<div class="q-ex-ar" dir="rtl">${esc(exAr)}</div>`}<div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
+      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div style="flex:1" class="${st().qshow ? "" : "reveal"}">${a && a.ex[i] ? lineHtml(a.ex[i]) : `<div class="q-ex-ar" dir="rtl">${esc(exAr)}</div>`}<div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
       ${note ? `<small class="q-note">${esc(note)}</small>` : ""}</div>`).join("")}</div>`;
   C.app.querySelectorAll(".q-word").forEach(r => r.querySelector(".say").onclick = () => speak(x.q.words[+r.dataset.i][0].split(" / ")[0]));
   C.app.querySelectorAll(".q-play").forEach(b => b.onclick = () => playAyah(b.dataset.ref, b));
@@ -385,14 +386,13 @@ function qWords(x) {
 
 function qStory(x) {
   const a = AN(x.key), s = st(); if (!a) return (C.$("#qBody").innerHTML = `<p class="muted">Für diese Liste gibt es noch keine Geschichte.</p>`);
-  if (s.qde === undefined) s.qde = true;
   const draw = () => {
-    C.$("#qBody").innerHTML = `<div class="dlg-tools"><label class="toggle"><input type="checkbox" id="qDe" ${s.qde ? "checked" : ""}> Deutsch unter jedem Wort</label>
+    C.$("#qBody").innerHTML = `<div class="dlg-tools"><label class="toggle"><input type="checkbox" id="qDe" ${s.qshow ? "checked" : ""}> Deutsch immer zeigen</label>
         <label class="toggle"><input type="checkbox" id="qMark" ${s.qmark ? "checked" : ""}> Listenwörter markieren</label><button class="btn small" id="qAll">🔊 Ganze Geschichte</button></div>${legend()}
-      <div class="kitab-print q-story ${s.qmark ? "mark" : ""}">${window.STORY_ART ? `<div class="q-scene">${STORY_ART.scene(x.key)}</div>` : ""}<h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
-      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${window.STORY_ART && STORY_ART.pic(x.key, i) ? `<span class="q-pic">${STORY_ART.pic(x.key, i)}</span>` : ""}${parseA(str).map(w => tokBlock(w, s.qde, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
+      <p class="muted reveal-tip">${s.qshow ? "" : "👆 Tippe auf ein Wort, dann siehst du die deutsche Bedeutung. Die Satzübersetzung deckst du mit einem Tipp auf den grauen Balken auf."}</p><div class="kitab-print q-story ${s.qmark ? "mark" : ""} ${s.qshow ? "" : "reveal"}">${window.STORY_ART ? `<div class="q-scene">${STORY_ART.scene(x.key)}</div>` : ""}<h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
+      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${window.STORY_ART && STORY_ART.pic(x.key, i) ? `<span class="q-pic">${STORY_ART.pic(x.key, i)}</span>` : ""}${parseA(str).map(w => tokBlock(w, true, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
       <div class="row" style="justify-content:center;margin-top:18px"><a class="btn primary" href="#/course/q/${x.key}/games">🎮 Zu den Spielen</a></div>`;
-    C.$("#qDe").onchange = e => { s.qde = e.target.checked; C.save(); draw(); };
+    C.$("#qDe").onchange = e => { s.qshow = e.target.checked; C.save(); draw(); };
     C.$("#qMark").onchange = e => { s.qmark = e.target.checked; C.save(); draw(); };
     C.$("#qBody").querySelectorAll(".k-line").forEach(l => l.querySelector(".say").onclick = () => speak(plainAr(a.story.lines[+l.dataset.i][0])));
     C.$("#qAll").onclick = () => speak(a.story.lines.map(l => plainAr(l[0])).join(" "));
@@ -524,6 +524,12 @@ function route(parts) { // ["course", …]
   if (parts[1] === "q") return quranPage(parts[2], parts[3]);
   return lesson(+parts[1], parts[2]);
 }
+// Hidden German: a tap on a word (or on the grey sentence bar) uncovers it, a second tap covers it again.
+document.addEventListener("click", e => {
+  const el = e.target.closest(".reveal .kb:not(.kb-p), .reveal .k-tr, .reveal .q-ex-de");
+  if (!el || e.target.closest("button")) return;
+  el.classList.toggle("open");
+});
 return { init(ctx) { C = ctx; }, route, refresh, journeys: () => J(), jById,
   addJourney(j) { if (!jById(j.id)) J().push(j); }, removeJourney(id) { C.S().journeys = J().filter(j => j.id !== id); } };
 })();
