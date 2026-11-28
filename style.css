@@ -555,3 +555,7 @@ html[data-theme=dark] .choice.on span{color:#4b5563}
 .reveal-tip:empty{display:none}
 .reveal-tip{font-size:.85rem}
 @media print{ .reveal .kb-de,.reveal .k-tr,.reveal .q-ex-de,.reveal .q-ex-de small{color:#5b6472!important;background:none!important} .reveal-tip{display:none} }
+.kb-de b.lm{color:var(--gold);font-weight:700}
+.reveal .kb:not(.kb-p) .kb-de b.lm{color:transparent}
+.reveal .kb.open .kb-de b.lm{color:var(--gold)}
+@media print{ .reveal .kb-de b.lm{color:#8a6a12!important} }

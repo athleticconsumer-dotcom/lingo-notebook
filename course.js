@@ -339,9 +339,40 @@ function parseA(str) {
   });
 }
 const colAr = segs => segs.map(([txt, ty]) => `<span style="color:${tyColor(ty)}">${esc(txt)}</span>`).join("");
+// German under a word. A word of the list shows the meaning from the list (bold); if it carries more (like بِ + noun), the meaning in the sentence comes below.
+const deHtml = w => w.lm ? `<b class="lm">${esc(w.lm)}</b>${w.segs.length > 1 && w.gl ? `<br>${esc(w.gl)}` : ""}` : esc(w.gl);
 const tokBlock = (w, de = true, extra = "") => w.punct ? `<span class="kb kb-p"><span class="kb-ar">${esc(w.punct)}</span></span>`
-  : `<span class="kb ${extra}"><span class="kb-ar" dir="rtl">${colAr(w.segs)}</span>${de ? `<span class="kb-de" dir="ltr">${esc(w.gl)}</span>` : ""}</span>`;
-const lineHtml = (str, de = true) => `<div class="k-words" dir="rtl">${parseA(str).map(w => tokBlock(w, de)).join("")}</div>`;
+  : `<span class="kb ${extra} ${w.lm ? "has-lm" : ""}"><span class="kb-ar" dir="rtl">${colAr(w.segs)}</span>${de ? `<span class="kb-de" dir="ltr">${deHtml(w)}</span>` : ""}</span>`;
+// Find the list word inside a token. Compared as a bare skeleton: no vowels, no article, no alif, so ٱلْكِتَٰبِ matches كِتَاب and شَدِيدًا matches شَدِيد.
+// Three passes, strictest first: (0) with vowels, (1) without vowels, (2) bare skeleton without alif. Each also tries the word without the article.
+const MARKS = /[ۖ-ۭـ]/g, VOW = /[ً-ٰٟ]/g;
+const ALIAS = { "نبين": "نبيين", "دود": "دوود", "توريه": "توره" };   // Mushaf spellings: ٱلنَّبِيِّـۧنَ, دَاوُۥدَ, ٱلتَّوْرَىٰةَ
+function formsOf(t, pass) {
+  let x = String(t).normalize("NFC").replace(MARKS, "").replace(/ٱ/g, "ا").replace(/[\u064B-\u0650\u0652]+$/, "");   // drop the last vowel (case ending), keep a shadda
+  if (pass >= 1) x = x.replace(/\u0670/g, "ا").replace(VOW, "").replace(/ءا|آ/g, "ا").replace(/ى/g, "ي");
+  if (pass >= 2) x = x.replace(/ء(?=ا)/g, "").replace(/[أإآ]/g, "ا");
+  const fin = y => pass < 2 ? y : (ALIAS[y = y.replace(/ا/g, "").replace(/ى/g, "ي").replace(/ة$|ت$/, "ه").replace(/و(?=ه$)/, "").replace(/ؤ|ئ/g, "ء").trim()] || y);
+  const m = x.match(/^و?[ً-ْ]*(?:[بكف][ً-ْ]*)?ال[ً-ْ]*(.+)$/) || x.match(/^و?[ً-ْ]*ل[ً-ْ]*ل[ً-ْ]*(.+)$/);
+  return [fin(x), m ? fin(m[1]) : null].filter(y => y && (pass < 2 || y.length >= 2));
+}
+const varsOf = (ar, pass) => ar.replace(/[()]/g, " / ").split(/\s*[\/…]\s*|\s+/).flatMap(v => formsOf(v, pass)).filter(Boolean);
+function tokParts(w) { const segs = w.segs.map(z => z[0]), parts = [w.ar]; for (let i = 0; i < segs.length; i++) for (let j = i + 1; j <= segs.length; j++) parts.push(segs.slice(i, j).join("")); return parts; }
+function listMeaning(x, w, only, maxPass = 2) {
+  if (!w.segs) return null;
+  const ws = only != null ? [x.q.words[only]] : [...x.q.words].sort((a, b) => /…/.test(a[0]) - /…/.test(b[0])), parts = tokParts(w);
+  for (let pass = 0; pass <= maxPass; pass++) {
+    const forms = new Set(parts.flatMap(t => formsOf(t, pass)));
+    for (const [ar, de] of ws) if (varsOf(ar, pass).some(v => forms.has(v))) return de;
+  }
+  return null;
+}
+// In an ayah only the list word it belongs to is marked: strict matches first, the loose skeleton only if nothing strict was found.
+const markList = (x, ws, only) => {
+  if (only == null) return ws.map(w => { if (w.segs && w.star) { const m = listMeaning(x, w); if (m) w.lm = m; } return w; });
+  for (let maxPass = 0; maxPass <= 2; maxPass++) { const hits = ws.filter(w => w.segs && listMeaning(x, w, only, maxPass)); if (hits.length) { hits.forEach(w => w.lm = x.q.words[only][1]); break; } }
+  return ws;
+};
+const lineHtml = (str, de = true, x = null, only = null) => `<div class="k-words" dir="rtl">${(x ? markList(x, parseA(str), only) : parseA(str)).map(w => tokBlock(w, de)).join("")}</div>`;
 const plainAr = str => parseA(str).map(w => w.punct || w.ar).join(" ").replace(/ ([.،؟!:])/g, "$1");
 const shuffleA = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -378,7 +409,7 @@ function qWords(x) {
   C.$("#qBody").innerHTML = `<p class="muted">${nisa ? "Die 10 Wörter, die in Sura An-Nisa am häufigsten vorkommen, gezählt mit allen Formen und Vorsilben (وَ, فَ, بِ, لِ, ٱلْ). Kleine Wörter wie مِنْ, فِي, إِنَّ sind hier weggelassen, die kennst du schon aus den 50%-Listen. Jede Beispiel-Ayah stammt aus An-Nisa." : "Tippe ▶ und hör die Ayah von al-Husary, 🔊 spricht nur das Wort."}</p>${legend()}
     <div class="q-words">${x.q.words.map(([ar, de, ref, exAr, exDe, note, cnt], i) => `<div class="q-word" data-i="${i}" style="border-left-color:${tyColor(ts[i])}">
       <div class="q-top">${cnt ? `<span class="q-rank">${i + 1}</span>` : ""}<span class="q-ar" dir="rtl" style="color:${tyColor(ts[i])}">${esc(ar)}</span><span class="q-de">${esc(de)}</span>${cnt ? `<span class="q-cnt">≈ ${cnt}×</span>` : ""}<button class="say">🔊</button></div>
-      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div style="flex:1" class="${st().qshow ? "" : "reveal"}">${a && a.ex[i] ? lineHtml(a.ex[i]) : `<div class="q-ex-ar" dir="rtl">${esc(exAr)}</div>`}<div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
+      ${exAr ? `<div class="q-ex"><button class="q-play" data-ref="${esc(ref)}">▶</button><div style="flex:1" class="${st().qshow ? "" : "reveal"}">${a && a.ex[i] ? lineHtml(a.ex[i], true, x, i) : `<div class="q-ex-ar" dir="rtl">${esc(exAr)}</div>`}<div class="q-ex-de">${esc(exDe)} <small class="muted">(${esc(ref)})</small></div></div></div>` : ""}
       ${note ? `<small class="q-note">${esc(note)}</small>` : ""}</div>`).join("")}</div>`;
   C.app.querySelectorAll(".q-word").forEach(r => r.querySelector(".say").onclick = () => speak(x.q.words[+r.dataset.i][0].split(" / ")[0]));
   C.app.querySelectorAll(".q-play").forEach(b => b.onclick = () => playAyah(b.dataset.ref, b));
@@ -390,7 +421,7 @@ function qStory(x) {
     C.$("#qBody").innerHTML = `<div class="dlg-tools"><label class="toggle"><input type="checkbox" id="qDe" ${s.qshow ? "checked" : ""}> Deutsch immer zeigen</label>
         <label class="toggle"><input type="checkbox" id="qMark" ${s.qmark ? "checked" : ""}> Listenwörter markieren</label><button class="btn small" id="qAll">🔊 Ganze Geschichte</button></div>${legend()}
       <p class="muted reveal-tip">${s.qshow ? "" : "👆 Tippe auf ein Wort, dann siehst du die deutsche Bedeutung. Die Satzübersetzung deckst du mit einem Tipp auf den grauen Balken auf."}</p><div class="kitab-print q-story ${s.qmark ? "mark" : ""} ${s.qshow ? "" : "reveal"}">${window.STORY_ART ? `<div class="q-scene">${STORY_ART.scene(x.key)}</div>` : ""}<h2 class="ar-t" dir="rtl" style="text-align:center">${esc(a.story.ar)}</h2><p class="muted" style="text-align:center;margin-top:-8px">${esc(a.story.de)}</p>
-      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${window.STORY_ART && STORY_ART.pic(x.key, i) ? `<span class="q-pic">${STORY_ART.pic(x.key, i)}</span>` : ""}${parseA(str).map(w => tokBlock(w, true, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
+      ${a.story.lines.map(([str, de], i) => `<div class="k-line" data-i="${i}"><div class="k-words" dir="rtl">${window.STORY_ART && STORY_ART.pic(x.key, i) ? `<span class="q-pic">${STORY_ART.pic(x.key, i)}</span>` : ""}${markList(x, parseA(str)).map(w => tokBlock(w, true, w.star ? "star" : "")).join("")}<button class="say" title="Satz vorlesen">🔊</button></div><div class="k-tr">${esc(de)}</div></div>`).join("")}</div>
       <div class="row" style="justify-content:center;margin-top:18px"><a class="btn primary" href="#/course/q/${x.key}/games">🎮 Zu den Spielen</a></div>`;
     C.$("#qDe").onchange = e => { s.qshow = e.target.checked; C.save(); draw(); };
     C.$("#qMark").onchange = e => { s.qmark = e.target.checked; C.save(); draw(); };
@@ -445,7 +476,7 @@ function qRound() {
   const head = `<div class="g-head"><span>${ic} ${title}</span><span>${g.i + 1} / ${g.rounds.length}</span><span>✓ ${g.score}</span></div>`;
   let body = ""; const pic = window.STORY_ART && r.l ? STORY_ART.pic(g.x.key, AN(g.x.key).story.lines.findIndex(l => l[0] === r.l.str)) : "";
   const picHtml = pic ? `<div class="q-gpic">${pic}</div>` : "";
-  if (g.kind === "gap") body = `${picHtml}<div class="k-words q-big" dir="rtl">${r.l.w.map((w, i) => i === r.i ? `<span class="kb gapbox"><span class="kb-ar">＿＿</span><span class="kb-de">${esc(w.gl)}</span></span>` : tokBlock(w)).join("")}</div>
+  if (g.kind === "gap") body = `${picHtml}<div class="k-words q-big" dir="rtl">${r.l.w.map((w, i) => i === r.i ? `<span class="kb gapbox"><span class="kb-ar">＿＿</span><span class="kb-de">${esc(listMeaning(g.x, w) || w.gl)}</span></span>` : tokBlock(w)).join("")}</div>
       <p class="k-tr" style="text-align:center">${esc(r.l.de)}</p><div class="q-opts">${r.opts.map(o => `<button class="q-opt ar" data-v="${esc(o)}" dir="rtl">${esc(o)}</button>`).join("")}</div>`;
   if (g.kind === "trans") body = `${picHtml}<div class="k-words q-big" dir="rtl">${r.l.w.map(w => tokBlock(w, false)).join("")}</div><button class="btn small" id="qSay" style="display:block;margin:6px auto">🔊 Anhören</button>
       <div class="q-opts col">${r.opts.map(o => `<button class="q-opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
