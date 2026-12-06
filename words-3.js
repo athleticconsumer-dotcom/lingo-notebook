@@ -81,7 +81,10 @@ to spend (money)|ausgeben|dépenser|тратить
 to cost|kosten|coûter|стоить
 to grow|wachsen|grandir|расти
 to die|sterben|mourir|умирать
-to be born|geboren werden|naître|родиться`},
+to be born|geboren werden|naître|родиться
+to pay attention / to watch out|aufpassen|faire attention|быть внимательным
+to look after (someone)|aufpassen auf (jemanden)|surveiller, garder (quelqu'un)|присматривать (за кем-то)
+watch out! / pay attention!|pass auf!|fais attention !|будь внимателен!`},
 { id: "verbs3", icon: "🔁", name: ["Verbs: mind, people & home","Verben: Denken, Menschen & Haushalt","Verbes : esprit, gens & maison","Глаголы: мысли, люди и дом"], words: `
 to hope|hoffen|espérer|надеяться
 to wish|wünschen|souhaiter|желать
