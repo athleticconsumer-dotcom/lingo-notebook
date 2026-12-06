@@ -318,7 +318,7 @@ function wireSearch(nb) {
       if (r.kind === "topic") return `<li class="hit topic"><a href="#/nb/${nb.id}/t/${r.t.id}" class="hit-big">${r.t.icon} ${mark(topicName(r.t, nb.known), q)}</a><span class="muted">${L.openTopic} →</span></li>`;
       if (r.kind === "note") { const f = fold(r.n), at = Math.max(0, f.indexOf(fold(q).trim().split(/\s+/)[0]) - 40), snip = (at ? "…" : "") + r.n.slice(at, at + 140) + (r.n.length > at + 140 ? "…" : "");
         return `<li class="hit note"><div class="hit-p">📝 ${L.noteHit}</div><div class="hit-note" dir="auto">${mark(snip, q)}</div>${where}</li>`; }
-      return `<li class="hit" data-k="${k}"><div class="hit-p" dir="auto">${mark(r.w, q)}${r.kind === "own" ? ` <small class="muted">· ${L.ownHit}</small>` : ""}</div>
+      return `<li class="hit" data-k="${k}"><div class="hit-p" dir="auto">${mark(r.w, q)}${r.kind === "own" ? ` <small class="muted">· ${L.ownHit}</small>` : ""}${Rec.html(rk(nb, r.t.id, r.kind === "own" ? "own" + r.i : r.i))}</div>
         ${r.kind === "word" ? `<textarea class="blank" rows="1" dir="auto" data-k="${k}" spellcheck="false">${esc(r.a)}</textarea>` : `<div class="hit-a" dir="auto">${mark(r.a, q)}</div>`}${where}</li>`;
     }).join("")}</ul>`;
     box.querySelectorAll("textarea.blank").forEach(ta => {
@@ -407,6 +407,7 @@ function viewJoin(id, code) {
 window.addEventListener("ln-auth", () => { if (location.hash.startsWith("#/join/")) route(); else if (onHome()) viewHome(); });
 function removeNotebook(id) { S.notebooks = S.notebooks.filter(n => n.id !== id); delete S.data[id]; save(); }
 
+const rk = (nb, tid, i) => `${nb.id}|${tid}:${i}`;   // key of a recording
 // ---------- Topic (the two-page spread) ----------
 function viewTopic(nb, tid) {
   const idx = TOPICS.findIndex(t => t.id === tid);
@@ -436,7 +437,7 @@ function viewTopic(nb, tid) {
         <ul class="wl">${t.words.map((row, i) => {
           const v = ans()[i] || "";
           const w = word(row, nb.known).replace(/\(([^)]+)\)/g, "<em>($1)</em>");
-          return `<li class="w ${v.trim() ? "filled" : ""}" data-i="${i}"><div class="p">${w}${badge(nb, t.id, i)}</div>
+          return `<li class="w ${v.trim() ? "filled" : ""}" data-i="${i}"><div class="p">${w}${badge(nb, t.id, i)}${Rec.html(rk(nb, t.id, i))}</div>
             <textarea class="blank" rows="1" dir="auto" data-i="${i}" autocomplete="off" spellcheck="false" aria-label="${esc(word(row, nb.known))}">${esc(v)}</textarea></li>`;
         }).join("")}</ul>
       </section>
@@ -490,12 +491,15 @@ function viewTopic(nb, tid) {
     $("#ownList").innerHTML = own().map((c, i) => `<div class="own" data-o="${i}">
       <textarea class="p-in" rows="1" dir="auto" placeholder="${L.promptPh}" data-f="p">${esc(c.p)}</textarea>
       <textarea class="blank" rows="1" dir="auto" placeholder="${L.answerPh}" data-f="a">${esc(c.a)}</textarea>
-      <button class="x" title="✕">✕</button></div>`).join("");
+      ${Rec.html(rk(nb, t.id, "own" + i))}<button class="x" title="✕">✕</button></div>`).join("");
     $("#ownList").querySelectorAll(".own").forEach(row => {
       const i = +row.dataset.o;
       row.querySelectorAll("textarea").forEach(inp => { grow(inp); inp.oninput = () => { grow(inp); own()[i][inp.dataset.f] = inp.value; save(true); cloudEdit(nb, ["custom", t.id], own()); };
         inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); inp.blur(); } }; });
-      row.querySelector(".x").onclick = () => { own().splice(i, 1); save(true); cloudEdit(nb, ["custom", t.id], own()); drawOwn(); };
+      row.querySelector(".x").onclick = async () => { const n = own().length; own().splice(i, 1); save(true); cloudEdit(nb, ["custom", t.id], own());
+        // keep each recording with its word: drop this one, move the later ones up by one
+        await Rec.del(rk(nb, t.id, "own" + i)).catch(() => {}); for (let j = i + 1; j < n; j++) await Rec.move(rk(nb, t.id, "own" + j), rk(nb, t.id, "own" + (j - 1))).catch(() => {});
+        drawOwn(); };
     });
   };
   drawOwn();
@@ -555,7 +559,8 @@ function viewReview(nb, tid) {
     }
     const c = deck[pos];
     const front = reverse() ? `<div class="a" dir="auto">${esc(c.a)}</div>` : `<div class="q">${esc(c.q)}</div>`;
-    const back = reverse() ? `<div class="q">${esc(c.q)}</div>` : `<div class="a" dir="auto">${esc(c.a)}</div>`;
+    const recK = `${nb.id}|${c.key}`, recB = Rec.has(recK) ? `<div class="flash-rec">${Rec.html(recK)}</div>` : "";
+    const back = (reverse() ? `<div class="q">${esc(c.q)}</div>` : `<div class="a" dir="auto">${esc(c.a)}</div>`) + recB;
     app.innerHTML = `<div class="review">${head}
       <div class="muted" style="margin-top:14px;font-size:.85rem">${pos + 1} / ${deck.length} ${L.cards}</div>
       <div class="flash" id="card"><div class="tp">${c.t.icon} ${esc(topicName(c.t, nb.known))}</div>${front}${shown ? back : `<div class="hint">${L.tap}</div>`}</div>
