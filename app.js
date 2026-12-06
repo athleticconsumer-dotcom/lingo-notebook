@@ -46,7 +46,7 @@ const TARGETS = [
 
 // ---------- Interface text (follows the language you know) ----------
 const UI = {
-  en: { invite:"Invite friends", inviteTitle:"Write together", inviteText:"Send this link to a friend. After signing in with Google, they can fill in the blanks in this notebook with you, live. Next to each entry you see who wrote it.", copy:"Copy link", copied:"Copied!", shareBtn:"Share", members:"Members", you:"you", owner:"owner", remove:"Remove", newLink:"New link (the old one stops working)", leave:"Leave notebook", confirmLeave:"Leave this shared notebook?", confirmRemove:"Remove this person from the notebook?", joinTitle:"You've been invited to a notebook", joinText:"Sign in with Google to write in it together.", signInBtn:"Sign in with Google", joining:"Joining…", joinFail:"This invite link doesn't work (any more). Ask for a new one.", signInFirst:"Sign in with Google first (top right) to share a notebook.", removedMsg:"You no longer have access to a shared notebook.", sharedTag:"shared", loading:"Loading…", shareFail:"Sharing didn't work", close:"Close", inviteMsg:"Let's fill in my language notebook together:", install:"Install app", installTip:"Install Lingo Notebook on your phone: it opens like an app, with its own icon, and works offline.", installIos:"On iPhone: tap Share, then “Add to Home Screen”.", my:"My notebooks", sub:"Pick a language you know and one you want to learn. Every word appears in your language with a blank next to it. Fill the blanks and build your own dictionary, topic by topic.",
+  en: { searchPh:"Search this notebook (word, your answer, notes)…", noHits:"Nothing found.", hits:"results", inTopic:"in", openTopic:"Open topic", noteHit:"Notes", ownHit:"own word", invite:"Invite friends", inviteTitle:"Write together", inviteText:"Send this link to a friend. After signing in with Google, they can fill in the blanks in this notebook with you, live. Next to each entry you see who wrote it.", copy:"Copy link", copied:"Copied!", shareBtn:"Share", members:"Members", you:"you", owner:"owner", remove:"Remove", newLink:"New link (the old one stops working)", leave:"Leave notebook", confirmLeave:"Leave this shared notebook?", confirmRemove:"Remove this person from the notebook?", joinTitle:"You've been invited to a notebook", joinText:"Sign in with Google to write in it together.", signInBtn:"Sign in with Google", joining:"Joining…", joinFail:"This invite link doesn't work (any more). Ask for a new one.", signInFirst:"Sign in with Google first (top right) to share a notebook.", removedMsg:"You no longer have access to a shared notebook.", sharedTag:"shared", loading:"Loading…", shareFail:"Sharing didn't work", close:"Close", inviteMsg:"Let's fill in my language notebook together:", install:"Install app", installTip:"Install Lingo Notebook on your phone: it opens like an app, with its own icon, and works offline.", installIos:"On iPhone: tap Share, then “Add to Home Screen”.", my:"My notebooks", sub:"Pick a language you know and one you want to learn. Every word appears in your language with a blank next to it. Fill the blanks and build your own dictionary, topic by topic.",
     newNb:"New notebook", known:"I know…", knownHint:"The words will be printed in this language.", learn:"I want to learn…", learnHint:"You write this language in the blanks.",
     other:"Other language…", create:"Create notebook", words:"words", filled:"filled", topics:"topics", own:"own words", contents:"Contents",
     review:"Review", back:"Back", onlyBlanks:"Show only empty blanks", ownWords:"My own words", addWord:"+ Add a word", notes:"Notes & dialogues",
@@ -55,7 +55,7 @@ const UI = {
     tap:"Tap to show your answer", knew:"I knew it ✓", again:"Again ↺", finished:"Session finished", restart:"Start again", noFilled:"Fill some blanks first, then come back to review them.",
     all:"All topics", reverse:"Reverse direction", importOk:"Backup restored.", importBad:"This file is not a valid backup.", same:"Choose a different language than the one you know.",
     langName:"Language name", mastered:"mastered", leftPage:"Fill in the blanks", rightPage:"Free page", cards:"cards" },
-  de: { invite:"Freunde einladen", inviteTitle:"Gemeinsam schreiben", inviteText:"Schick diesen Link einem Freund. Nach der Anmeldung mit Google kann er live mit dir die Lücken in diesem Notizbuch ausfüllen. Neben jedem Eintrag siehst du, wer ihn geschrieben hat.", copy:"Link kopieren", copied:"Kopiert!", shareBtn:"Teilen", members:"Mitglieder", you:"du", owner:"Besitzer", remove:"Entfernen", newLink:"Neuer Link (der alte funktioniert dann nicht mehr)", leave:"Notizbuch verlassen", confirmLeave:"Dieses geteilte Notizbuch verlassen?", confirmRemove:"Diese Person aus dem Notizbuch entfernen?", joinTitle:"Du wurdest zu einem Notizbuch eingeladen", joinText:"Melde dich mit Google an, um gemeinsam darin zu schreiben.", signInBtn:"Mit Google anmelden", joining:"Trete bei…", joinFail:"Dieser Einladungslink funktioniert nicht (mehr). Frag nach einem neuen.", signInFirst:"Melde dich zuerst oben rechts mit Google an, um ein Notizbuch zu teilen.", removedMsg:"Du hast keinen Zugriff mehr auf ein geteiltes Notizbuch.", sharedTag:"geteilt", loading:"Lädt…", shareFail:"Teilen hat nicht geklappt", close:"Schließen", inviteMsg:"Lass uns zusammen mein Sprach-Notizbuch ausfüllen:", install:"App installieren", installTip:"Installiere Lingo Notebook auf deinem Handy: Es öffnet sich wie eine App, mit eigenem Icon, und funktioniert auch offline.", installIos:"Auf dem iPhone: Teilen antippen, dann „Zum Home-Bildschirm“.", my:"Meine Notizbücher", sub:"Wähle eine Sprache, die du kannst, und eine, die du lernen willst. Jedes Wort steht in deiner Sprache mit einer Lücke daneben. Fülle die Lücken und bau dir Thema für Thema dein eigenes Wörterbuch.",
+  de: { searchPh:"Im Notizbuch suchen (Wort, deine Antwort, Notizen)…", noHits:"Nichts gefunden.", hits:"Treffer", inTopic:"in", openTopic:"Thema öffnen", noteHit:"Notizen", ownHit:"eigenes Wort", invite:"Freunde einladen", inviteTitle:"Gemeinsam schreiben", inviteText:"Schick diesen Link einem Freund. Nach der Anmeldung mit Google kann er live mit dir die Lücken in diesem Notizbuch ausfüllen. Neben jedem Eintrag siehst du, wer ihn geschrieben hat.", copy:"Link kopieren", copied:"Kopiert!", shareBtn:"Teilen", members:"Mitglieder", you:"du", owner:"Besitzer", remove:"Entfernen", newLink:"Neuer Link (der alte funktioniert dann nicht mehr)", leave:"Notizbuch verlassen", confirmLeave:"Dieses geteilte Notizbuch verlassen?", confirmRemove:"Diese Person aus dem Notizbuch entfernen?", joinTitle:"Du wurdest zu einem Notizbuch eingeladen", joinText:"Melde dich mit Google an, um gemeinsam darin zu schreiben.", signInBtn:"Mit Google anmelden", joining:"Trete bei…", joinFail:"Dieser Einladungslink funktioniert nicht (mehr). Frag nach einem neuen.", signInFirst:"Melde dich zuerst oben rechts mit Google an, um ein Notizbuch zu teilen.", removedMsg:"Du hast keinen Zugriff mehr auf ein geteiltes Notizbuch.", sharedTag:"geteilt", loading:"Lädt…", shareFail:"Teilen hat nicht geklappt", close:"Schließen", inviteMsg:"Lass uns zusammen mein Sprach-Notizbuch ausfüllen:", install:"App installieren", installTip:"Installiere Lingo Notebook auf deinem Handy: Es öffnet sich wie eine App, mit eigenem Icon, und funktioniert auch offline.", installIos:"Auf dem iPhone: Teilen antippen, dann „Zum Home-Bildschirm“.", my:"Meine Notizbücher", sub:"Wähle eine Sprache, die du kannst, und eine, die du lernen willst. Jedes Wort steht in deiner Sprache mit einer Lücke daneben. Fülle die Lücken und bau dir Thema für Thema dein eigenes Wörterbuch.",
     newNb:"Neues Notizbuch", known:"Ich kann…", knownHint:"In dieser Sprache werden die Wörter angezeigt.", learn:"Ich lerne…", learnHint:"Diese Sprache schreibst du in die Lücken.",
     other:"Andere Sprache…", create:"Notizbuch anlegen", words:"Wörter", filled:"ausgefüllt", topics:"Themen", own:"eigene Wörter", contents:"Inhalt",
     review:"Wiederholen", back:"Zurück", onlyBlanks:"Nur leere Lücken zeigen", ownWords:"Meine eigenen Wörter", addWord:"+ Wort hinzufügen", notes:"Notizen & Dialoge",
@@ -64,7 +64,7 @@ const UI = {
     tap:"Tippen, um deine Antwort zu sehen", knew:"Gewusst ✓", again:"Nochmal ↺", finished:"Runde beendet", restart:"Neu starten", noFilled:"Fülle zuerst ein paar Lücken aus, dann kannst du sie hier wiederholen.",
     all:"Alle Themen", reverse:"Richtung umdrehen", importOk:"Backup wiederhergestellt.", importBad:"Diese Datei ist kein gültiges Backup.", same:"Wähle eine andere Sprache als die, die du kannst.",
     langName:"Name der Sprache", mastered:"gewusst", leftPage:"Lücken ausfüllen", rightPage:"Freie Seite", cards:"Karten" },
-  fr: { invite:"Inviter des amis", inviteTitle:"Écrire ensemble", inviteText:"Envoie ce lien à un ami. Après s’être connecté avec Google, il peut remplir les blancs de ce cahier avec toi, en direct. À côté de chaque entrée, tu vois qui l’a écrite.", copy:"Copier le lien", copied:"Copié !", shareBtn:"Partager", members:"Membres", you:"toi", owner:"propriétaire", remove:"Retirer", newLink:"Nouveau lien (l’ancien ne marchera plus)", leave:"Quitter le cahier", confirmLeave:"Quitter ce cahier partagé ?", confirmRemove:"Retirer cette personne du cahier ?", joinTitle:"Tu as été invité à un cahier", joinText:"Connecte-toi avec Google pour y écrire ensemble.", signInBtn:"Se connecter avec Google", joining:"Connexion au cahier…", joinFail:"Ce lien d’invitation ne marche pas (ou plus). Demande un nouveau lien.", signInFirst:"Connecte-toi d’abord avec Google (en haut à droite) pour partager un cahier.", removedMsg:"Tu n’as plus accès à un cahier partagé.", sharedTag:"partagé", loading:"Chargement…", shareFail:"Le partage n’a pas marché", close:"Fermer", inviteMsg:"Remplissons ensemble mon cahier de langue :", install:"Installer l’app", installTip:"Installe Lingo Notebook sur ton téléphone : il s’ouvre comme une app, avec sa propre icône, et marche hors ligne.", installIos:"Sur iPhone : touche Partager, puis « Sur l’écran d’accueil ».", my:"Mes cahiers", sub:"Choisis une langue que tu connais et une que tu veux apprendre. Chaque mot apparaît dans ta langue avec un blanc à côté. Remplis les blancs et construis ton propre dictionnaire, thème par thème.",
+  fr: { searchPh:"Chercher dans ce cahier (mot, ta réponse, notes)…", noHits:"Rien trouvé.", hits:"résultats", inTopic:"dans", openTopic:"Ouvrir le thème", noteHit:"Notes", ownHit:"mot perso", invite:"Inviter des amis", inviteTitle:"Écrire ensemble", inviteText:"Envoie ce lien à un ami. Après s’être connecté avec Google, il peut remplir les blancs de ce cahier avec toi, en direct. À côté de chaque entrée, tu vois qui l’a écrite.", copy:"Copier le lien", copied:"Copié !", shareBtn:"Partager", members:"Membres", you:"toi", owner:"propriétaire", remove:"Retirer", newLink:"Nouveau lien (l’ancien ne marchera plus)", leave:"Quitter le cahier", confirmLeave:"Quitter ce cahier partagé ?", confirmRemove:"Retirer cette personne du cahier ?", joinTitle:"Tu as été invité à un cahier", joinText:"Connecte-toi avec Google pour y écrire ensemble.", signInBtn:"Se connecter avec Google", joining:"Connexion au cahier…", joinFail:"Ce lien d’invitation ne marche pas (ou plus). Demande un nouveau lien.", signInFirst:"Connecte-toi d’abord avec Google (en haut à droite) pour partager un cahier.", removedMsg:"Tu n’as plus accès à un cahier partagé.", sharedTag:"partagé", loading:"Chargement…", shareFail:"Le partage n’a pas marché", close:"Fermer", inviteMsg:"Remplissons ensemble mon cahier de langue :", install:"Installer l’app", installTip:"Installe Lingo Notebook sur ton téléphone : il s’ouvre comme une app, avec sa propre icône, et marche hors ligne.", installIos:"Sur iPhone : touche Partager, puis « Sur l’écran d’accueil ».", my:"Mes cahiers", sub:"Choisis une langue que tu connais et une que tu veux apprendre. Chaque mot apparaît dans ta langue avec un blanc à côté. Remplis les blancs et construis ton propre dictionnaire, thème par thème.",
     newNb:"Nouveau cahier", known:"Je parle…", knownHint:"Les mots seront affichés dans cette langue.", learn:"J'apprends…", learnHint:"Tu écris cette langue dans les blancs.",
     other:"Autre langue…", create:"Créer le cahier", words:"mots", filled:"remplis", topics:"thèmes", own:"mots perso", contents:"Sommaire",
     review:"Réviser", back:"Retour", onlyBlanks:"Afficher seulement les blancs vides", ownWords:"Mes propres mots", addWord:"+ Ajouter un mot", notes:"Notes & dialogues",
@@ -73,7 +73,7 @@ const UI = {
     tap:"Touche pour voir ta réponse", knew:"Je savais ✓", again:"Encore ↺", finished:"Série terminée", restart:"Recommencer", noFilled:"Remplis d'abord quelques blancs, puis reviens les réviser.",
     all:"Tous les thèmes", reverse:"Inverser le sens", importOk:"Sauvegarde restaurée.", importBad:"Ce fichier n'est pas une sauvegarde valide.", same:"Choisis une autre langue que celle que tu parles.",
     langName:"Nom de la langue", mastered:"maîtrisés", leftPage:"Remplis les blancs", rightPage:"Page libre", cards:"cartes" },
-  ru: { invite:"Пригласить друзей", inviteTitle:"Писать вместе", inviteText:"Отправь эту ссылку другу. После входа через Google он сможет вместе с тобой заполнять пропуски в этой тетради в реальном времени. Рядом с каждой записью видно, кто её написал.", copy:"Копировать ссылку", copied:"Скопировано!", shareBtn:"Поделиться", members:"Участники", you:"ты", owner:"владелец", remove:"Удалить", newLink:"Новая ссылка (старая перестанет работать)", leave:"Выйти из тетради", confirmLeave:"Выйти из этой общей тетради?", confirmRemove:"Удалить этого человека из тетради?", joinTitle:"Тебя пригласили в тетрадь", joinText:"Войди через Google, чтобы писать в ней вместе.", signInBtn:"Войти через Google", joining:"Подключение…", joinFail:"Эта ссылка не работает. Попроси новую.", signInFirst:"Сначала войди через Google (вверху справа), чтобы поделиться тетрадью.", removedMsg:"У тебя больше нет доступа к общей тетради.", sharedTag:"общая", loading:"Загрузка…", shareFail:"Не удалось поделиться", close:"Закрыть", inviteMsg:"Давай вместе заполнять мою языковую тетрадь:", install:"Установить", installTip:"Установи Lingo Notebook на телефон: он открывается как приложение, со своей иконкой, и работает офлайн.", installIos:"На iPhone: нажми «Поделиться», затем «На экран „Домой“».", my:"Мои тетради", sub:"Выбери язык, который знаешь, и язык, который хочешь выучить. Каждое слово написано на твоём языке, а рядом пустое место. Заполняй пропуски и составляй свой словарь, тема за темой.",
+  ru: { searchPh:"Поиск в тетради (слово, твой ответ, заметки)…", noHits:"Ничего не найдено.", hits:"найдено", inTopic:"в", openTopic:"Открыть тему", noteHit:"Заметки", ownHit:"своё слово", invite:"Пригласить друзей", inviteTitle:"Писать вместе", inviteText:"Отправь эту ссылку другу. После входа через Google он сможет вместе с тобой заполнять пропуски в этой тетради в реальном времени. Рядом с каждой записью видно, кто её написал.", copy:"Копировать ссылку", copied:"Скопировано!", shareBtn:"Поделиться", members:"Участники", you:"ты", owner:"владелец", remove:"Удалить", newLink:"Новая ссылка (старая перестанет работать)", leave:"Выйти из тетради", confirmLeave:"Выйти из этой общей тетради?", confirmRemove:"Удалить этого человека из тетради?", joinTitle:"Тебя пригласили в тетрадь", joinText:"Войди через Google, чтобы писать в ней вместе.", signInBtn:"Войти через Google", joining:"Подключение…", joinFail:"Эта ссылка не работает. Попроси новую.", signInFirst:"Сначала войди через Google (вверху справа), чтобы поделиться тетрадью.", removedMsg:"У тебя больше нет доступа к общей тетради.", sharedTag:"общая", loading:"Загрузка…", shareFail:"Не удалось поделиться", close:"Закрыть", inviteMsg:"Давай вместе заполнять мою языковую тетрадь:", install:"Установить", installTip:"Установи Lingo Notebook на телефон: он открывается как приложение, со своей иконкой, и работает офлайн.", installIos:"На iPhone: нажми «Поделиться», затем «На экран „Домой“».", my:"Мои тетради", sub:"Выбери язык, который знаешь, и язык, который хочешь выучить. Каждое слово написано на твоём языке, а рядом пустое место. Заполняй пропуски и составляй свой словарь, тема за темой.",
     newNb:"Новая тетрадь", known:"Я знаю…", knownHint:"Слова будут показаны на этом языке.", learn:"Я учу…", learnHint:"На этом языке ты пишешь в пропусках.",
     other:"Другой язык…", create:"Создать тетрадь", words:"слов", filled:"заполнено", topics:"тем", own:"своих слов", contents:"Содержание",
     review:"Повторить", back:"Назад", onlyBlanks:"Только пустые строки", ownWords:"Мои слова", addWord:"+ Добавить слово", notes:"Заметки и диалоги",
@@ -268,14 +268,76 @@ function viewNotebook(nb) {
         <div class="stat"><b>${TOPICS.length}</b><span>${L.topics}</span></div>
       </div></div>
       <div class="members-box">${membersRow(nb)}<button class="btn small" id="inviteBtn">👥 ${L.invite}</button></div></div>
-    <h2>${L.contents}</h2>
+    <div class="nb-search"><span class="ic">🔍</span><input type="search" id="nbSearch" dir="auto" placeholder="${esc(L.searchPh)}" value="${esc(nbQuery.id === nb.id ? nbQuery.q : "")}" autocomplete="off" spellcheck="false"><button class="x" id="nbSearchX" title="✕">✕</button></div>
+    <div id="nbHits"></div>
+    <div id="nbToc"><h2>${L.contents}</h2>
     <div class="contents">${TOPICS.map((t, i) => {
       const ts = topicStats(nb, t), tp = ts.filled / ts.total;
       return `<a class="toc ${tp === 1 ? "done" : ""}" href="#/nb/${nb.id}/t/${t.id}">
         <span class="n">${i + 1}</span><span class="ic">${t.icon}</span><span class="t">${esc(topicName(t, nb.known))}</span>
         <span class="c">${ts.filled}/${ts.total}${ts.own ? ` +${ts.own}` : ""}</span>${ring(tp, tp === 1 ? "var(--green)" : "var(--blue)")}</a>`;
-    }).join("")}</div>`;
+    }).join("")}</div></div>`;
   $("#inviteBtn").onclick = () => openShare(nb);
+  wireSearch(nb);
+}
+
+// ---------- Search inside a notebook ----------
+// Finds a word in your language, your answer, your own words, your notes and topic names. Accents and Arabic vowel marks are ignored.
+let nbQuery = { id: null, q: "" }, focusRow = null;
+const fold = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "").replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ё/g, "е").toLowerCase();
+function searchNotebook(nb, q) {
+  const f = fold(q).trim(); if (!f) return [];
+  const terms = f.split(/\s+/), hit = txt => { const x = fold(txt); return terms.every(t => x.includes(t)); };
+  const d = D(nb.id), out = [];
+  TOPICS.forEach(t => {
+    const tn = topicName(t, nb.known);
+    if (hit(tn)) out.push({ kind: "topic", t, score: 0 });
+    t.words.forEach((row, i) => { const w = word(row, nb.known), a = (d.answers[t.id] || {})[i] || "";
+      if (hit(w) || (a && hit(a))) out.push({ kind: "word", t, i, w, a, score: fold(w) === f || fold(a) === f ? 1 : 2 }); });
+    (d.custom[t.id] || []).forEach((c, i) => { if (hit(c.p) || hit(c.a)) out.push({ kind: "own", t, i, w: c.p, a: c.a, score: 2 }); });
+    const n = d.notes[t.id]; if (n && hit(n)) out.push({ kind: "note", t, n, score: 3 });
+  });
+  return out.sort((a, b) => a.score - b.score);
+}
+function wireSearch(nb) {
+  const inp = $("#nbSearch"), box = $("#nbHits"), toc = $("#nbToc");
+  const mark = (txt, q) => { const terms = fold(q).trim().split(/\s+/).filter(Boolean); let h = esc(txt);
+    if (!terms.length) return h;
+    // highlight by position in the folded text (folding keeps one char per base letter, so we map back by walking both strings)
+    const src = String(txt), base = [...src].map(ch => fold(ch)), flat = base.join(""), on = new Array(src.length).fill(false);
+    terms.forEach(t => { let k = flat.indexOf(t); while (k >= 0) { let pos = 0; [...src].forEach((ch, j) => { const len = base[j].length; if (pos < k + t.length && pos + len > k && len) on[j] = true; pos += len; }); k = flat.indexOf(t, k + 1); } });
+    return [...src].map((ch, j) => on[j] && (j === 0 || !on[j - 1]) ? `<mark>${esc(ch)}` + (on[j + 1] ? "" : "</mark>") : on[j] ? esc(ch) + (on[j + 1] ? "" : "</mark>") : esc(ch)).join(""); };
+  const draw = () => {
+    const q = inp.value; nbQuery = { id: nb.id, q };
+    $("#nbSearchX").style.visibility = q ? "visible" : "hidden";
+    if (!q.trim()) { box.innerHTML = ""; toc.hidden = false; return; }
+    toc.hidden = true;
+    const res = searchNotebook(nb, q), shown = res.slice(0, 80);
+    box.innerHTML = `<div class="muted hits-n">${res.length ? `${res.length} ${L.hits}` : L.noHits}</div><ul class="hits">${shown.map((r, k) => {
+      const where = `<a class="hit-t" href="#/nb/${nb.id}/t/${r.t.id}" data-k="${k}">${r.t.icon} ${esc(topicName(r.t, nb.known))}</a>`;
+      if (r.kind === "topic") return `<li class="hit topic"><a href="#/nb/${nb.id}/t/${r.t.id}" class="hit-big">${r.t.icon} ${mark(topicName(r.t, nb.known), q)}</a><span class="muted">${L.openTopic} →</span></li>`;
+      if (r.kind === "note") { const f = fold(r.n), at = Math.max(0, f.indexOf(fold(q).trim().split(/\s+/)[0]) - 40), snip = (at ? "…" : "") + r.n.slice(at, at + 140) + (r.n.length > at + 140 ? "…" : "");
+        return `<li class="hit note"><div class="hit-p">📝 ${L.noteHit}</div><div class="hit-note" dir="auto">${mark(snip, q)}</div>${where}</li>`; }
+      return `<li class="hit" data-k="${k}"><div class="hit-p" dir="auto">${mark(r.w, q)}${r.kind === "own" ? ` <small class="muted">· ${L.ownHit}</small>` : ""}</div>
+        ${r.kind === "word" ? `<textarea class="blank" rows="1" dir="auto" data-k="${k}" spellcheck="false">${esc(r.a)}</textarea>` : `<div class="hit-a" dir="auto">${mark(r.a, q)}</div>`}${where}</li>`;
+    }).join("")}</ul>`;
+    box.querySelectorAll("textarea.blank").forEach(ta => {
+      grow(ta); const r = shown[+ta.dataset.k], d = () => D(nb.id);
+      ta.addEventListener("input", () => {
+        grow(ta); const filled = !!ta.value.trim(), ans = (d().answers[r.t.id] ||= {});
+        if (filled) ans[r.i] = ta.value; else delete ans[r.i];
+        if (nb.shared) { const au = (d().authors[r.t.id] ||= {}); if (filled) au[r.i] = myUid(); else delete au[r.i]; }
+        delete d().mastered[`${r.t.id}:${r.i}`];
+        save(true); cloudEdit(nb, ["answers", r.t.id, r.i], filled ? ta.value : null);
+      });
+      ta.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ta.blur(); } });
+    });
+    box.querySelectorAll("a.hit-t").forEach(a => a.addEventListener("click", () => { const r = shown[+a.dataset.k]; focusRow = r.kind === "word" ? { tid: r.t.id, i: r.i } : null; }));
+  };
+  let timer; inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(draw, 120); });
+  inp.addEventListener("keydown", e => { if (e.key === "Escape") { inp.value = ""; draw(); } });
+  $("#nbSearchX").onclick = () => { inp.value = ""; draw(); inp.focus(); };
+  draw();
 }
 
 function membersRow(nb) {
@@ -416,7 +478,10 @@ function viewTopic(nb, tid) {
     });
   });
   const firstEmpty = inputs.find(i => !i.value.trim());
-  if (firstEmpty && matchMedia("(min-width: 821px)").matches) firstEmpty.focus({ preventScroll: true });
+  if (focusRow && focusRow.tid === t.id) {
+    const li = app.querySelector(`.wl .w[data-i="${focusRow.i}"]`); focusRow = null;
+    if (li) { li.classList.add("flash"); setTimeout(() => li.scrollIntoView({ block: "center", behavior: "smooth" }), 50); setTimeout(() => li.classList.remove("flash"), 2600); }
+  } else if (firstEmpty && matchMedia("(min-width: 821px)").matches) firstEmpty.focus({ preventScroll: true });
 
   $("#onlyBlanks").onchange = e => { S.onlyBlanks = e.target.checked; save(); $("#spread").classList.toggle("hide-filled", S.onlyBlanks); inputs.forEach(grow); app.querySelectorAll(".wl .w").forEach(li => li.classList.toggle("filled", !!li.querySelector(".blank").value.trim())); };
 
