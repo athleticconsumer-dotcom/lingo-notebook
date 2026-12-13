@@ -351,7 +351,7 @@ function formsOf(t, pass) {
   let x = String(t).normalize("NFC").replace(MARKS, "").replace(/ٱ/g, "ا").replace(/[\u064B-\u0650\u0652]+$/, "");   // drop the last vowel (case ending), keep a shadda
   if (pass >= 1) x = x.replace(/\u0670/g, "ا").replace(VOW, "").replace(/ءا|آ/g, "ا").replace(/ى/g, "ي");
   if (pass >= 2) x = x.replace(/ء(?=ا)/g, "").replace(/[أإآ]/g, "ا");
-  const fin = y => pass < 2 ? y : (ALIAS[y = y.replace(/ا/g, "").replace(/ى/g, "ي").replace(/ة$|ت$/, "ه").replace(/و(?=ه$)/, "").replace(/ؤ|ئ/g, "ء").trim()] || y);
+  const fin = y => pass < 2 ? y : (ALIAS[y = y.replace(/ا/g, "").replace(/ى/g, "ي").replace(/ة$|ت$/, "ه").replace(/و(?=ه$)/, "").replace(/[ءؤئ]/g, "").trim()] || y);
   const m = x.match(/^و?[ً-ْ]*(?:[بكف][ً-ْ]*)?ال[ً-ْ]*(.+)$/) || x.match(/^و?[ً-ْ]*ل[ً-ْ]*ل[ً-ْ]*(.+)$/);
   return [fin(x), m ? fin(m[1]) : null].filter(y => y && (pass < 2 || y.length >= 2));
 }

@@ -44,6 +44,10 @@ const minbar = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"
 const arches = (y, c = "#e9dcc2", n = 4) => Array.from({ length: n }, (_, i) => { const x = 20 + i * (360 / n); return `<path d="M${x} ${y} V${y - 90} Q${x + 360 / n / 2 - 10} ${y - 140} ${x + 360 / n - 20} ${y - 90} V${y}" fill="none" stroke="${c}" stroke-width="10"/>`; }).join("");
 const rays = (x, y, c = "#ffe08a") => Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + 1) * Math.PI / 10; return `<line x1="${x}" y1="${y}" x2="${(x + Math.cos(a) * 90).toFixed(0)}" y2="${(y + Math.sin(a) * 90).toFixed(0)}" stroke="${c}" stroke-width="3" opacity=".55"/>`; }).join("");
 const coins = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-22 0 Q-26 -30 -8 -36 L8 -36 Q26 -30 22 0Z" fill="#b8925a"/><path d="M-8 -36 Q0 -44 8 -36" fill="none" stroke="#8a6338" stroke-width="4"/>${[-14, -2, 10].map(dx => `<ellipse cx="${dx + 30}" cy="-4" rx="9" ry="4" fill="#e0b25a" stroke="#c08a2d"/>`).join("")}</g>`;
+const scales = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-90" width="6" height="88" fill="#c08a2d"/><rect x="-24" y="-4" width="48" height="6" rx="3" fill="#8a6338"/><rect x="-60" y="-86" width="120" height="5" rx="2" fill="#c08a2d" transform="rotate(-8 0 -84)"/><circle cx="0" cy="-92" r="6" fill="#e0b25a"/>
+  <g transform="translate(-58 -78)"><line x1="0" y1="0" x2="-14" y2="34" stroke="#c08a2d" stroke-width="2"/><line x1="0" y1="0" x2="14" y2="34" stroke="#c08a2d" stroke-width="2"/><path d="M-20 34 H20 Q14 48 0 48 Q-14 48 -20 34Z" fill="#e0b25a"/><circle cx="-6" cy="30" r="5" fill="#6fc28a"/><circle cx="5" cy="29" r="5" fill="#6fc28a"/><circle cx="0" cy="22" r="5" fill="#6fc28a"/></g>
+  <g transform="translate(58 -94)"><line x1="0" y1="0" x2="-14" y2="34" stroke="#c08a2d" stroke-width="2"/><line x1="0" y1="0" x2="14" y2="34" stroke="#c08a2d" stroke-width="2"/><path d="M-20 34 H20 Q14 48 0 48 Q-14 48 -20 34Z" fill="#e0b25a"/><circle cx="0" cy="29" r="5" fill="#9a8f84"/></g></g>`;
+const pen = (x, y, s = 1) => `<g transform="translate(${x} ${y}) rotate(-35) scale(${s})"><rect x="-3" y="-40" width="6" height="36" fill="#2f5d9e"/><path d="M-3 -4 L3 -4 L0 6Z" fill="#1f2a37"/></g>`;
 const svg = inner => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
 
 const NIGHT = "#1d2550";
@@ -62,6 +66,7 @@ const scenes = {
   r4: () => svg(`<defs><linearGradient id="dn${++uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".5" stop-color="#b9b5e6"/><stop offset="1" stop-color="${NIGHT}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#dn${uid})"/>` + sun(50, 45, 18) + stars(20, 7, 90).replace(/cx="(\d+)"/g, (m, x) => `cx="${260 + (+x % 140)}"`) + moon(350, 40, 14, "#2a3266") + sea(150, "#3b8fd0") + mountain(150, 160, 200, 120, "#7d6c9c") + mountain(260, 160, 160, 90, "#93a5c8") + ground("#7cc36b", 175) + river("M0 200 Q80 185 160 205 T330 200 T420 210")),
   r5: () => svg(`<rect width="${W}" height="${H}" fill="#f4ead5"/>` + arches(190, "#e2d1ad", 4) + `<rect y="188" width="${W}" height="42" fill="#2f7a5b"/><g stroke="#3f9b6f" stroke-width="2">${[198, 210, 222].map(y => `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`).join("")}</g>` + minbar(300, 190, 1.2) + lamp(130, 60, 1) + lamp(220, 60, 1)),
   r6: () => svg(sky(NIGHT, "#33306a") + stars(90, 13, 150) + moon(70, 45, 16, NIGHT) + rays(220, 175) + `<rect y="190" width="${W}" height="40" fill="#2a2450"/>` + rehal(220, 205, 1.4)),
+  r7: () => svg(`<rect width="${W}" height="${H}" fill="#2e2a3a"/><rect y="182" width="${W}" height="48" fill="#4a3a2a"/>` + win(300, 22, 80, 110, sky(NIGHT, NIGHT) + stars(22, 17) + moon(44, 36, 11, NIGHT)) + `<rect x="30" y="172" width="250" height="10" fill="#8a6338"/><rect x="42" y="182" width="8" height="40" fill="#7a5a32"/><rect x="262" y="182" width="8" height="40" fill="#7a5a32"/>` + lamp(70, 172, 1.1) + book(150, 170, .9, "#3b6f8f") + pen(195, 168, .9) + scales(240, 172, .62)),
   nisa: () => svg(`<rect width="${W}" height="${H}" fill="#efe2c8"/><rect y="190" width="${W}" height="40" fill="#c9a676"/>` + board(200, 28, "سُورَةُ ٱلنِّسَاءِ", 210) + desk(70, 215) + desk(330, 215) + rehal(70, 190, .55) + rehal(330, 190, .55) + flowers(170, 230, 5))
 };
 // A picture for every sentence of the story (places and things only).
@@ -80,6 +85,7 @@ const pics = {
   r4: ["⛰️", "☀️", "🏞️", "💧", "🌊", "🌙", "✨", "🌍", "📖", "🎁", "🎁"],
   r5: ["🕌", "🕌", "🤝", "💡", "✔️", "🤲", "🎒", "👑", "👁️", "🧠"],
   r6: ["❓", "☝️", "☝️", "❌", "✨", "📚", "👁️", "❓", "⚠️", "🤝"],
+  r7: ["📓", "✍️", "🤝", "🛒", "💬", "⚠️", "💢", "🔢", "💭", "⚖️", "🎁", "🛏️"],
   nisa: ["📖", "☝️", "💡", "🤝", "🛤️", "🧭", "📚", "🗣️"]
 };
 return { scene: k => scenes[k] ? scenes[k]() : "", pic: (k, i) => (pics[k] || [])[i] || "" };
