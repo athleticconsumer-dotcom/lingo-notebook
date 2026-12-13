@@ -67,6 +67,7 @@ const scenes = {
   r5: () => svg(`<rect width="${W}" height="${H}" fill="#f4ead5"/>` + arches(190, "#e2d1ad", 4) + `<rect y="188" width="${W}" height="42" fill="#2f7a5b"/><g stroke="#3f9b6f" stroke-width="2">${[198, 210, 222].map(y => `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`).join("")}</g>` + minbar(300, 190, 1.2) + lamp(130, 60, 1) + lamp(220, 60, 1)),
   r6: () => svg(sky(NIGHT, "#33306a") + stars(90, 13, 150) + moon(70, 45, 16, NIGHT) + rays(220, 175) + `<rect y="190" width="${W}" height="40" fill="#2a2450"/>` + rehal(220, 205, 1.4)),
   r7: () => svg(`<rect width="${W}" height="${H}" fill="#2e2a3a"/><rect y="182" width="${W}" height="48" fill="#4a3a2a"/>` + win(300, 22, 80, 110, sky(NIGHT, NIGHT) + stars(22, 17) + moon(44, 36, 11, NIGHT)) + `<rect x="30" y="172" width="250" height="10" fill="#8a6338"/><rect x="42" y="182" width="8" height="40" fill="#7a5a32"/><rect x="262" y="182" width="8" height="40" fill="#7a5a32"/>` + lamp(70, 172, 1.1) + book(150, 170, .9, "#3b6f8f") + pen(195, 168, .9) + scales(240, 172, .62)),
+  r8: () => svg(`<defs><linearGradient id="dawn${++uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NIGHT}"/><stop offset=".55" stop-color="#6b4f8a"/><stop offset="1" stop-color="#f2b880"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#dawn${uid})"/>` + stars(45, 21, 70) + moon(340, 38, 15, NIGHT) + sun(200, 175, 30) + ground("#3f7f4e", 178) + river("M120 240 Q170 205 200 190 Q230 205 280 240") + palm(70, 200, 1) + palm(330, 205, .9) + tree(130, 196, .8) + tree(270, 198, .75) + flowers(160, 222, 6)),
   nisa: () => svg(`<rect width="${W}" height="${H}" fill="#efe2c8"/><rect y="190" width="${W}" height="40" fill="#c9a676"/>` + board(200, 28, "سُورَةُ ٱلنِّسَاءِ", 210) + desk(70, 215) + desk(330, 215) + rehal(70, 190, .55) + rehal(330, 190, .55) + flowers(170, 230, 5))
 };
 // A picture for every sentence of the story (places and things only).
@@ -86,6 +87,7 @@ const pics = {
   r5: ["🕌", "🕌", "🤝", "💡", "✔️", "🤲", "🎒", "👑", "👁️", "🧠"],
   r6: ["❓", "☝️", "☝️", "❌", "✨", "📚", "👁️", "❓", "⚠️", "🤝"],
   r7: ["📓", "✍️", "🤝", "🛒", "💬", "⚠️", "💢", "🔢", "💭", "⚖️", "🎁", "🛏️"],
+  r8: ["❓", "⏳", "📅", "🌅", "👁️", "🎁", "🌴", "✨", "🔥", "⚠️", "🤲", "🌱"],
   nisa: ["📖", "☝️", "💡", "🤝", "🛤️", "🧭", "📚", "🗣️"]
 };
 return { scene: k => scenes[k] ? scenes[k]() : "", pic: (k, i) => (pics[k] || [])[i] || "" };
