@@ -1,0 +1,58 @@
+/* Colour coding and story for the Quran stops, part 9 (65% list 11: Verschiedenes). Format: see quran-annot-1.js. */
+Object.assign(window.QURAN_ANNOT ||= {}, {
+r11: {
+  t: "n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n",
+  ex: [
+    "وَ/p+يَبْقَىٰ/v=und es bleibt | وَجْهُ/n=das Angesicht | رَبِّ/n+كَ/pr=deines Herrn | ذُو/n=Besitzer | ٱلْجَلَٰلِ/n=der Erhabenheit | وَ/p+ٱلْإِكْرَامِ/n=und der Ehre",
+    "يَوْمَ/n=am Tag | تَبْيَضُّ/v=weiß werden | وُجُوهٌ/n=Gesichter | وَ/p+تَسْوَدُّ/v=und schwarz werden | وُجُوهٌ/n=Gesichter",
+    "لَّا/p=nicht | تُدْرِكُ/v+هُ/pr=erfassen Ihn | ٱلْأَبْصَٰرُ/n=die Blicke | وَ/p+هُوَ/pr=und Er | يُدْرِكُ/v=erfasst | ٱلْأَبْصَٰرَ/n=die Blicke",
+    "أَ/pr+لَمْ/p=etwa nicht | نَشْرَحْ/v=haben Wir geweitet | لَ/p+كَ/pr=dir | صَدْرَ/n+كَ/pr=deine Brust",
+    "إِنَّ/p=gewiss | ٱللَّهَ/n=Allah | عَلِيمٌۢ/n=weiß Bescheid | بِ/p+ذَاتِ/n=über das Innere | ٱلصُّدُورِ/n=der Brüste",
+    "إِلَّا/p=außer | مَنْ/pr=wer | أَتَى/v=kommt | ٱللَّهَ/n=zu Allah | بِ/p+قَلْبٍ/n=mit einem Herzen | سَلِيمٍ/n=heilen",
+    "ٱلَّذِينَ/pr=die | إِذَا/p=wenn | ذُكِرَ/v=erwähnt wird | ٱللَّهُ/n=Allah | وَجِلَتْ/v=sich ängstigen | قُلُوبُ/n+هُمْ/pr=ihre Herzen",
+    "وَ/p+نَفْسٍ/n=und bei einer Seele | وَ/p+مَا/pr=und Dem, der | سَوَّىٰ/v+هَا/pr=sie gestaltet hat",
+    "إِنَّ/p=gewiss | ٱللَّهَ/n=Allah | لَا/p=nicht | يُغَيِّرُ/v=ändert | مَا/pr=was | بِ/p+قَوْمٍ/n=bei einem Volk ist | حَتَّىٰ/p=bis | يُغَيِّرُوا۟/v=sie ändern | مَا/pr=was | بِ/p+أَنفُسِ/n+هِمْ/pr=in ihnen selbst ist",
+    "وَ/p+يَسْـَٔلُونَ/v+كَ/pr=und sie fragen dich | عَنِ/p=nach | ٱلرُّوحِ/n=dem Geist | قُلِ/v=sag | ٱلرُّوحُ/n=der Geist | مِنْ/p=von | أَمْرِ/n=der Angelegenheit | رَبِّ/n+ى/pr=meines Herrn",
+    "مَا/pr=was | شَآءَ/v=will | ٱللَّهُ/n=Allah | لَا/p=keine | قُوَّةَ/n=Kraft | إِلَّا/p=außer | بِ/p+ٱللَّهِ/n=durch Allah",
+    "قُلْ/v=sag | أَعُوذُ/v=ich suche Zuflucht | بِ/p+رَبِّ/n=beim Herrn | ٱلنَّاسِ/n=der Menschen",
+    "لَ/p+قَدْ/p=wahrlich | أَرْسَلْنَا/v=Wir sandten | نُوحًا/n=Nuh | إِلَىٰ/p=zu | قَوْمِ/n+هِۦ/pr=seinem Volk | فَ/p+قَالَ/v=da sagte er | يَٰ/p+قَوْمِ/n=o mein Volk | ٱعْبُدُوا۟/v=dient | ٱللَّهَ/n=Allah",
+    "كُنتُمْ/v=ihr seid | خَيْرَ/n=die beste | أُمَّةٍ/n=Gemeinschaft | أُخْرِجَتْ/v=die hervorgebracht wurde | لِ/p+لنَّاسِ/n=für die Menschen",
+    "إِلَّآ/p=außer | أُمَمٌ/n=Gemeinschaften | أَمْثَالُ/n+كُم/pr=gleich euch",
+    "إِنَّ/p=gewiss | ٱلْإِنسَٰنَ/n=der Mensch | لَ/p+فِى/p=ist wahrlich in | خُسْرٍ/n=Verlust",
+    "قَالَ/v=es sagten | ٱلْمَلَأُ/n=die Vornehmen | مِن/p=aus | قَوْمِ/n+هِۦٓ/pr=seinem Volk | إِنَّ/p+ا/pr=gewiss wir | لَ/p+نَرَىٰ/v+كَ/pr=sehen dich wahrlich | فِى/p=in | ضَلَٰلٍ/n=Irrtum | مُّبِينٍ/n=deutlichem",
+    "سُبْحَٰنَ/n=Preis sei | ٱلَّذِىٓ/pr=Dem, der | أَسْرَىٰ/v=reisen ließ | بِ/p+عَبْدِ/n+هِۦ/pr=Seinen Diener | لَيْلًا/n=bei Nacht",
+    "قُلْ/v=sag | يَٰ/p+عِبَادِ/n+ىَ/pr=o Meine Diener | ٱلَّذِينَ/pr=die | أَسْرَفُوا۟/v=maßlos waren | عَلَىٰٓ/p=gegen | أَنفُسِ/n+هِمْ/pr=sich selbst",
+    "فَ/p+إِنَّ/p=so gewiss | ٱللَّهَ/n=Allah | عَدُوٌّ/n=ist ein Feind | لِّ/p+لْكَٰفِرِينَ/n=den Ungläubigen",
+    "إِذْ/p=als | كُنتُمْ/v=ihr wart | أَعْدَآءً/n=Feinde | فَ/p+أَلَّفَ/v=da führte Er zusammen | بَيْنَ/n=zwischen | قُلُوبِ/n+كُمْ/pr=euren Herzen",
+    "فَ/p+ٱنظُرْ/v=so schau | كَيْفَ/pr=wie | كَانَ/v=war | عَٰقِبَةُ/n=das Ende | ٱلْمُجْرِمِينَ/n=der Übeltäter",
+    "فَرِيقٌ/n=eine Gruppe | فِى/p=in | ٱلْجَنَّةِ/n=dem Paradies | وَ/p+فَرِيقٌ/n=und eine Gruppe | فِى/p=in | ٱلسَّعِيرِ/n=dem Feuer",
+    "قَدْ/p=bereits | كَانَ/v=war | لَ/p+كُمْ/pr=für euch | ءَايَةٌ/n=ein Zeichen | فِى/p=in | فِئَتَيْنِ/n=zwei Scharen@23 | ٱلْتَقَتَا/v=die aufeinandertrafen",
+    "وَدَّت/v=es möchte | طَّآئِفَةٌ/n=eine Gruppe | مِّنْ/p=von | أَهْلِ/n=den Leuten | ٱلْكِتَٰبِ/n=der Schrift | لَوْ/p=dass | يُضِلُّونَ/v+كُمْ/pr=sie euch irreführen",
+    "قَالَ/v=er sagte | فَ/p+بِ/p+عِزَّتِ/n+كَ/pr=bei Deiner Macht | لَ/p+أُغْوِيَنَّ/v+هُمْ/pr=ich verführe sie gewiss | أَجْمَعِينَ/n=allesamt",
+    "فَ/p+سَجَدَ/v=da warfen sich nieder | ٱلْمَلَٰٓئِكَةُ/n=die Engel | كُلُّ/n+هُمْ/pr=sie alle | أَجْمَعُونَ/n=allesamt",
+    "وَ/p+ٱعْتَصِمُوا۟/v=und haltet euch fest | بِ/p+حَبْلِ/n=am Seil | ٱللَّهِ/n=Allahs | جَمِيعًا/n=alle | وَ/p+لَا/p=und nicht | تَفَرَّقُوا۟/v=spaltet euch",
+    "لَيْسُوا۟/v=sie sind nicht | سَوَآءً/n=gleich",
+    "سَبِّحِ/v=preise | ٱسْمَ/n=den Namen | رَبِّ/n+كَ/pr=deines Herrn | ٱلْأَعْلَى/n=des Höchsten",
+    "إِذْ/p=als | يَقُولُ/v=er sagte | لِ/p+صَٰحِبِ/n+هِۦ/pr=zu seinem Gefährten | لَا/p=nicht | تَحْزَنْ/v=sei traurig | إِنَّ/p=gewiss | ٱللَّهَ/n=Allah | مَعَ/p+نَا/pr=ist mit uns",
+    "أُو۟لَٰٓئِكَ/pr=diese | أَصْحَٰبُ/n=die Bewohner | ٱلنَّارِ/n=des Feuers | هُمْ/pr=sie | فِي/p+هَا/pr=darin | خَٰلِدُونَ/n=ewig bleibend",
+    "إِنَّ/p=gewiss | فِرْعَوْنَ/n=Pharao | عَلَا/v=war überheblich | فِى/p=in | ٱلْأَرْضِ/n=dem Land"
+  ],
+  story: { ar: "دَرْسُ ٱلْقَلْبِ", de: "Die Lektion über das Herz", lines: [
+    ["جَلَسَ/v=saß | *فَرِيقٌ/n=eine Gruppe | مِنَ/p=von | ٱلطُّلَّابِ/n=den Schülern | فِي/p=in | ٱلْمَسْجِدِ/n=der Moschee | .", "Eine Gruppe von Schülern saß in der Moschee."],
+    ["قَالَ/v=sagte | ٱلْمُعَلِّمُ/n=der Lehrer | : | كُلُّ/n=jeder | *إِنْسَانٍ/n=Mensch | لَ/p+هُ/pr=hat | *قَلْبٌ/n=ein Herz | وَ/p+*نَفْسٌ/n=und eine Seele | وَ/p+*رُوحٌ/n=und einen Geist | .", "Der Lehrer sagte: Jeder Mensch hat ein Herz, eine Seele und einen Geist."],
+    ["*ٱلْقُلُوبُ/n=die Herzen | فِي/p=in | *ٱلصُّدُورِ/n=den Brüsten | ، | وَ/p+ٱللَّهُ/n=und Allah | يَعْلَمُ/v=weiß | مَا/pr=was | فِي/p=in | *صَدْرِ/n=der Brust | كُلِّ/n=jedes | *عَبْدٍ/n=Dieners | .", "Die Herzen sind in der Brust, und Allah weiß, was in der Brust jedes Dieners ist."],
+    ["*ٱلْأَبْصَارُ/n=die Augen | تَرَىٰ/v=sehen | *ٱلْوُجُوهَ/n=die Gesichter | ، | وَ/p+ٱللَّهُ/n=und Allah | يَرَىٰ/v=sieht | ٱلْقُلُوبَ/n=die Herzen | .", "Die Augen sehen die Gesichter, und Allah sieht die Herzen."],
+    ["فَ/p+لَا/p=so nicht | تَنْظُرْ/v=schau | إِلَىٰ/p=auf | *وَجْهِ/n=das Gesicht | *صَاحِبِ/n+كَ/pr=deines Freundes | فَقَطْ/p=nur | .", "Schau also nicht nur auf das Gesicht deines Freundes."],
+    ["وَ/p+أَصْلِحُوا/v=und bessert | *أَنْفُسَ/n+كُمْ/pr=euch selbst | قَبْلَ/n=bevor | أَنْ/p=dass | تُصْلِحُوا/v=ihr bessert | غَيْرَ/n+كُمْ/pr=andere | .", "Bessert euch selbst, bevor ihr andere bessert."],
+    ["*ٱلنَّاسُ/n=die Menschen | *سَوَاءٌ/n=gleich | ، | وَ/p+*عِبَادُ/n=und die Diener | ٱللَّهِ/n=Allahs | *جَمِيعًا/n=alle | إِخْوَةٌ/n=Brüder | .", "Die Menschen sind gleich, und die Diener Allahs sind alle Brüder."],
+    ["كَانَ/v=waren | *فِرْعَوْنُ/n=Pharao | وَ/p+*مَلَؤُ/n+هُ/pr=und seine Vornehmen | *أَعْدَاءً/n=Feinde | لِ/p+مُوسَىٰ/n=von Musa | ، | وَ/p+كَانُوا/v=und sie waren | *مُجْرِمِينَ/n=Übeltäter | .", "Pharao und seine Vornehmen waren Feinde von Musa, und sie waren Übeltäter."],
+    ["وَ/p+ٱلشَّيْطَانُ/n=und der Satan | *عَدُوٌّ/n=ein Feind | لِ/p+*لْأُمَّةِ/n=der Gemeinschaft | كُلِّ/n+هَا/pr=der ganzen | .", "Und der Satan ist ein Feind der ganzen Gemeinschaft."],
+    ["أَرْسَلَ/v=sandte | ٱللَّهُ/n=Allah | إِلَىٰ/p=zu | كُلِّ/n=jedem | *قَوْمٍ/n=Volk | رَسُولًا/n=einen Gesandten | ، | وَ/p+هَلَكَتْ/v=und es gingen zugrunde | *أُمَمٌ/n=Gemeinschaften | قَبْلَ/n+نَا/pr=vor uns | .", "Allah sandte zu jedem Volk einen Gesandten, und vor uns gingen Gemeinschaften zugrunde."],
+    ["قَالَ/v=sagte | طَالِبٌ/n=ein Schüler | : | وَ/p+مَا/pr=und was | *قُوَّةُ/n=die Kraft | ٱلْقَلْبِ/n=des Herzens | ؟", "Ein Schüler fragte: Und was ist die Kraft des Herzens?"],
+    ["قَالَ/v=er sagte | : | ذِكْرُ/n=das Gedenken | *ٱسْمِ/n=des Namens | ٱللَّهِ/n=Allahs | .", "Er sagte: Das Gedenken an den Namen Allahs."],
+    ["فَ/p+لْ/p+تَكُنْ/v=so soll sein | *فِئَةٌ/n=eine Schar | مِنْ/p+كُمْ/pr=von euch | تَذْكُرُ/v=die gedenkt | ٱللَّهَ/n=Allahs | بِ/p+ٱللَّيْلِ/n=in der Nacht | ، | وَ/p+*طَائِفَةٌ/n=und eine Gruppe | بِ/p+ٱلنَّهَارِ/n=am Tag | .", "Eine Schar von euch soll Allahs in der Nacht gedenken und eine Gruppe am Tag."],
+    ["*أَصْحَابُ/n=die Besitzer | ٱلْقُلُوبِ/n=der Herzen | ٱلسَّلِيمَةِ/n=der heilen | يَدْخُلُونَ/v=sie betreten | ٱلْجَنَّةَ/n=das Paradies | *أَجْمَعُونَ/n=allesamt | .", "Die Menschen mit heilen Herzen gehen allesamt ins Paradies."],
+    ["قَالَ/v=sagten | ٱلطُّلَّابُ/n=die Schüler | : | نَسْأَلُ/v=wir bitten | ٱللَّهَ/n=Allah | ٱلْجَنَّةَ/n=um das Paradies | لَ/p+نَا/pr=für uns | *أَجْمَعِينَ/n=allesamt | .", "Die Schüler sagten: Wir bitten Allah um das Paradies für uns alle."]
+  ] }
+}
+});
