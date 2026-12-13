@@ -72,6 +72,7 @@ const scenes = {
   r10: () => svg(sky("#ffb88a", "#ffe6c4") + sun(320, 120, 24) + ground("#c9a676", 182) + flatHouse(110, 186, 2) + flatHouse(250, 188, 1.4, "#f1dcb5") + tree(345, 196, 1) + palm(30, 200, .8) + `<g transform="translate(200 214)"><rect x="-44" y="-16" width="88" height="7" rx="2" fill="#8a6338"/><rect x="-38" y="-9" width="5" height="16" fill="#7a5a32"/><rect x="33" y="-9" width="5" height="16" fill="#7a5a32"/></g>` + dates(186, 196) + glass(214, 198) + lantern(160, 120, .7) + flowers(290, 224, 5)),
   r11: () => svg(sky("#3a3f7a", "#f2a96b") + stars(22, 11, 70) + moon(330, 52, 14, "#3a3f7a") + ground("#b98f5e", 186) + mosque(200, 188, 1.1) + palm(52, 204, .85) + palm(352, 206, .8) + lantern(110, 150, .7) + lantern(290, 150, .7) + book(200, 226, .9) + `<path d="M200 66 C188 52 168 62 176 78 L200 100 L224 78 C232 62 212 52 200 66Z" fill="#e0505f" opacity=".9"/>` + flowers(262, 232, 4)),
   r12: () => svg(sky("#9fd8f5", "#fff3d6") + sun(330, 60, 22) + ground("#8cc27a", 190) + `<g transform="translate(200 196)"><rect x="-70" y="-112" width="16" height="112" fill="#e8c873"/><rect x="54" y="-112" width="16" height="112" fill="#e8c873"/><path d="M-62 -112 Q0 -170 62 -112" fill="none" stroke="#e8c873" stroke-width="16"/><path d="M-54 0 V-104 Q0 -150 54 -104 V0Z" fill="#fff8de"/><path d="M-50 0 V-100 Q-26 -124 -4 -132 V0Z" fill="#2f8f6b" opacity=".85"/><path d="M50 0 V-100 Q26 -124 4 -132 V0Z" fill="#2f8f6b" opacity=".85" transform="translate(16 0) skewY(-6)"/></g>` + palm(60, 210, .9) + palm(340, 212, .85) + tree(120, 214, .55) + tree(282, 214, .55) + flowers(150, 228, 4) + flowers(214, 228, 3)),
+  s1: () => svg(sky("#1d2550", "#4a5aa0") + stars(40, 5, 120) + moon(320, 50, 16, "#1d2550") + ground("#3d4a7a", 188) + mosque(120, 190, .9) + lantern(250, 150, .8) + book(300, 226, 1.1, "#c08a2d") + `<g fill="#ffe9a8" opacity=".55"><path d="M300 150 L292 186 L308 186Z"/></g>` + palm(372, 210, .7) + flowers(30, 232, 4)),
   nisa: () => svg(`<rect width="${W}" height="${H}" fill="#efe2c8"/><rect y="190" width="${W}" height="40" fill="#c9a676"/>` + board(200, 28, "سُورَةُ ٱلنِّسَاءِ", 210) + desk(70, 215) + desk(330, 215) + rehal(70, 190, .55) + rehal(330, 190, .55) + flowers(170, 230, 5))
 };
 // A picture for every sentence of the story (places and things only).
@@ -96,6 +97,7 @@ const pics = {
   r10: ["🏡", "🍼", "💞", "📅", "💬", "✅", "📜", "🌳", "🚗", "☕", "🤝", "⚖️"],
   r11: ["🕌", "❤️", "🫀", "👁️", "🤝", "🪞", "⚖️", "👑", "📢", "💪", "📿", "🌙", "🌗", "🌳", "🤲"],
   r12: ["🏙️", "🛒", "🤲", "💧", "🪦", "🌅", "🧠", "🤝", "💞", "🚪"],
+  s1: ["📖", "⬇️", "🌿", "☀️", "📿", "🎁", "🚫", "⛓️", "🌊", "🍎", "🤍", "⚖️"],
   nisa: ["📖", "☝️", "💡", "🤝", "🛤️", "🧭", "📚", "🗣️"]
 };
 return { scene: k => scenes[k] ? scenes[k]() : "", pic: (k, i) => (pics[k] || [])[i] || "" };
