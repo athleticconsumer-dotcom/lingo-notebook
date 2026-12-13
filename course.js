@@ -335,7 +335,9 @@ function parseA(str) {
     tok = tok.trim(); if (!tok.includes("/")) return { punct: tok };
     const star = tok.includes("*"); tok = tok.replace(/\*/g, "");
     const eq = tok.indexOf("="), segs = (eq < 0 ? tok : tok.slice(0, eq)).split("+").map(x => { const i = x.lastIndexOf("/"); return [x.slice(0, i), x.slice(i + 1)]; });
-    return { star, gl: eq < 0 ? "" : tok.slice(eq + 1), segs, ar: segs.map(z => z[0]).join("") };
+    let gl = eq < 0 ? "" : tok.slice(eq + 1), li = null;
+    const at = gl.match(/@(\d+)$/); if (at) { li = +at[1]; gl = gl.slice(0, at.index); }   // "@n": this is list word n (for words written the same, like مَكَان and مَكَانَ)
+    return { star, gl, li, segs, ar: segs.map(z => z[0]).join("") };
   });
 }
 const colAr = segs => segs.map(([txt, ty]) => `<span style="color:${tyColor(ty)}">${esc(txt)}</span>`).join("");
@@ -359,6 +361,7 @@ const varsOf = (ar, pass) => ar.replace(/[()]/g, " / ").split(/\s*[\/…]\s*|\s+
 function tokParts(w) { const segs = w.segs.map(z => z[0]), parts = [w.ar]; for (let i = 0; i < segs.length; i++) for (let j = i + 1; j <= segs.length; j++) parts.push(segs.slice(i, j).join("")); return parts; }
 function listMeaning(x, w, only, maxPass = 2) {
   if (!w.segs) return null;
+  if (w.li != null && x.q.words[w.li]) return x.q.words[w.li][1];
   const ws = only != null ? [x.q.words[only]] : [...x.q.words].sort((a, b) => /…/.test(a[0]) - /…/.test(b[0])), parts = tokParts(w);
   for (let pass = 0; pass <= maxPass; pass++) {
     const forms = new Set(parts.flatMap(t => formsOf(t, pass)));
